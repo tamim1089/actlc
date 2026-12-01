@@ -541,6 +541,15 @@
     "photo": "../wp-content/uploads/2026/05/James.jpg",
     "linkedin": "https://www.linkedin.com/in/jamesgriffinc/",
     "featured": false
+   },
+   {
+    "name": "Dr. Lotfi Belkhir",
+    "role": "Chief Academic Officer & Academic Dean",
+    "org": "Barzan University College",
+    "country": "Qatar",
+    "photo": "../wp-content/uploads/2026/05/Belkhir.jpg",
+    "linkedin": "",
+    "featured": false
    }
   ]
  },
