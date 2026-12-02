@@ -118,6 +118,11 @@
   column-gap: var(--gap); row-gap: 0; }
 .acx .acx-c-person { position: relative; grid-column: span 4; grid-row: span 2; display: grid; grid-template-rows: subgrid; }
 .acx .acx-c-person.is-lg { grid-column: span 5; }
+/* Five leaders do not fit four 1.25x cards, so the top row becomes five cards at the normal size. */
+@media (min-width: 761px) {
+  .acx .acx-c-people:has(> .is-lg:nth-child(5)) { grid-template-rows: calc(var(--sw) * 1.2) auto; }
+  .acx .acx-c-people:has(> .is-lg:nth-child(5)) > .is-lg { grid-column: span 4; }
+}
 .acx .acx-c-team { grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: calc((var(--w) - 6 * var(--gap)) / 7 * 1.2) auto; }
 .acx .acx-c-team .acx-c-person { grid-column: span 1; }
 .acx .acx-c-photo { grid-row: 1; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; border-radius: var(--pr); background: var(--track); }

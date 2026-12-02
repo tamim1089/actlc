@@ -399,6 +399,15 @@
     "featured": true
    },
    {
+    "name": "Prof. Karim Seghir",
+    "role": "Chancellor",
+    "org": "Ajman University",
+    "country": "UAE",
+    "photo": "../wp-content/uploads/2026/05/Seghir.jpg",
+    "linkedin": "",
+    "featured": true
+   },
+   {
     "name": "Dr. Hamad Odhabi",
     "role": "Vice Chancellor for AI and Operational Excellence",
     "org": "Abu Dhabi University",
