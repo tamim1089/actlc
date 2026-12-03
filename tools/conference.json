@@ -142,6 +142,12 @@
       "time": "09:30–09:55",
       "title": "Keynote Address 1",
       "detail": "Beyond Knowledge: Empowering Learners with Agency, Purpose, and Future-Ready Capabilities",
+      "people": [
+       {
+        "name": "Ms. Farida Aboudan",
+        "role": "Chief of Education, UNESCO Regional Office for the Gulf States and Yemen"
+       }
+      ],
       "note": "",
       "break": false
      },
@@ -157,6 +163,10 @@
        {
         "name": "Prof. Ghassan Aouad",
         "role": "Chancellor, Abu Dhabi University"
+       },
+       {
+        "name": "Prof. Karim Seghir",
+        "role": "Chancellor, Ajman University, UAE"
        }
       ],
       "note": "",
@@ -192,6 +202,10 @@
        {
         "name": "Dr. Saed Alrabaee",
         "role": "Director, Centre for Excellence in Teaching and Learning, United Arab Emirates University"
+       },
+       {
+        "name": "Dr. Nabila Al Macki, PFHEA",
+        "role": "Deputy Dean (Academic Affairs), Majan University College, Oman"
        }
       ],
       "note": "",
@@ -236,6 +250,24 @@
       "time": "09:30–10:20",
       "title": "Plenary Panel Discussion",
       "detail": "Reimagining Higher Education in the Arab Region: Leadership, Innovation, and Collective Impact",
+      "people": [
+       {
+        "name": "Dr. Mohammad Fteiha",
+        "role": "Director of Al Ain Campus & Director, Centre for Faculty Development and Learning Innovation, Abu Dhabi University – Moderator"
+       },
+       {
+        "name": "Prof. Khaled Assaleh",
+        "role": "Vice Chancellor for Academic Affairs, Ajman University, UAE"
+       },
+       {
+        "name": "Dr. James Griffin",
+        "role": "Vice Provost for Undergraduate Affairs and Instruction, American University of Sharjah, UAE"
+       },
+       {
+        "name": "Dr. Lotfi Belkhir",
+        "role": "Chief Academic Officer and Academic Dean, Barzan University College, Qatar"
+       }
+      ],
       "note": "",
       "break": false
      },
@@ -269,24 +301,20 @@
         "role": "Provost, Abu Dhabi University – Moderator"
        },
        {
-        "name": "Dr. Mahinour Ezzat",
-        "role": "Director of Teaching and Learning, Ajman University"
-       },
-       {
-        "name": "Dr. Saed Alrabaee",
-        "role": "Director, Centre for Excellence in Teaching and Learning, United Arab Emirates University"
-       },
-       {
-        "name": "Dr. Nina Abdul Razzak",
-        "role": "Associate Professor & Director, Center for Teaching and Learning, American University of Bahrain"
-       },
-       {
         "name": "Prof. Norita Ahmad, SFHEA",
         "role": "Director, Center for Innovation in Teaching and Learning & Professor of Information Systems and Business Analytics, American University of Sharjah"
        },
        {
         "name": "Dr. Karim Moustaghfir",
         "role": "Associate Vice President for 21st Century Learning Innovation and Faculty Development, Al Akhawayn University"
+       },
+       {
+        "name": "Prof. Rasha Elzeiny, SFHEA",
+        "role": "Vice Dean for Teaching and Learning, Faculty of Art and Design, The British University in Egypt, Egypt"
+       },
+       {
+        "name": "Dr. Mahinour Ezzat",
+        "role": "Director of Teaching and Learning, Ajman University"
        }
       ],
       "note": "",
@@ -369,6 +397,10 @@
          ],
          "takeaway": "One redesigned, classroom-ready inclusive learning activity featuring AI-supported differentiated resources, flexible learner options, faculty oversight safeguards, and simple indicators for evaluating learning impact."
         }
+       },
+       {
+        "title": "Thrive, Not Just Survive: Designing Teaching and Assessment for Higher-Order Thinking, Resilient Mindsets and Wise Risk-Taking",
+        "by": "Dr. Nina Abdul Razzak, Associate Professor & Director, Center for Teaching and Learning, American University of Bahrain"
        }
       ],
       "break": false
