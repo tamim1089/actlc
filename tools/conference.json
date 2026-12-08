@@ -266,6 +266,10 @@
        {
         "name": "Dr. Lotfi Belkhir",
         "role": "Chief Academic Officer and Academic Dean, Barzan University College, Qatar"
+       },
+       {
+        "name": "Prof. Yusra Mouzughi",
+        "role": "Provost and Vice-President, University of Birmingham Dubai, UAE"
        }
       ],
       "note": "",
@@ -400,7 +404,34 @@
        },
        {
         "title": "Thrive, Not Just Survive: Designing Teaching and Assessment for Higher-Order Thinking, Resilient Mindsets and Wise Risk-Taking",
-        "by": "Dr. Nina Abdul Razzak, Associate Professor & Director, Center for Teaching and Learning, American University of Bahrain"
+        "by": "Dr. Nina Abdul Razzak, Associate Professor & Director, Center for Teaching and Learning, American University of Bahrain",
+        "presenters": [
+         [
+          "Dr. Nina Abdul Razzak",
+          "Director of the Center for Teaching and Learning Excellence, Director of Institutional Research and Assessment, and Associate Professor of Humanities, American University of Bahrain, Bahrain"
+         ]
+        ],
+        "page": "thrive-not-just-survive",
+        "details": {
+         "duration": "2 hours",
+         "audience": "Higher education faculty across disciplines",
+         "question": "How can faculty build higher-order thinking, resilient mindsets and reasoned risk-taking into everyday tasks, feedback and assessment without redesigning whole curricula?",
+         "overview": [
+          "Graduates are entering a labour market in which employers expect 39% of workers’ core skills to change by 2030, with analytical thinking and resilience, flexibility and agility at the top of the list (World Economic Forum, 2025). Yet in many programmes across the region, coursework and assessment still reward the reproduction of known answers: tasks are well defined, risk-free and increasingly easy to complete with generative AI. Students can graduate with strong content knowledge but little practice in thinking critically under uncertainty, recovering from setbacks, or taking reasoned risks.",
+          "The workshop shares a practice-based design approach built on two tools. The Thrive Triad organises future-ready higher-order skills into three connected capabilities: Think Deeply (critical, analytical and creative thinking at the upper levels of the revised Bloom’s taxonomy), Bounce Forward (resilient, growth-oriented mindsets supported by “wise feedback” and normalised struggle) and Risk Wisely (reasoned decisions under uncertainty that separate calculated risk from recklessness and avoidance). Metacognition sits at the centre and connects all three.",
+          "The LIFT levers are four design moves that turn routine tasks into higher-order ones: Live real context, Incomplete information, Form a judgement and justify it, and Trace your thinking. Applied to an existing assignment, they raise its cognitive demand, create space for productive struggle and decision-making, and make the task harder to complete with uncritical AI use, because students must judge, justify and reflect rather than simply produce.",
+          "Both tools are discipline-agnostic and need no new technology. They work at the level of a single task, so faculty can adopt them one assignment at a time. The workshop was piloted at the American University of Bahrain, and participants’ feedback shaped the approach. Over 120 minutes, participants work through five hands-on activities on printed worksheets, each introduced by a short evidence-based input."
+         ],
+         "outcomes_lead": "By the end of the workshop, participants will be able to:",
+         "outcomes": [
+          "Classify student tasks by cognitive level and by Thrive Triad capability.",
+          "Redesign sample assignments with the LIFT levers to raise their cognitive demand.",
+          "Rewrite feedback that unintentionally undermines student resilience.",
+          "Apply a Risk Wisely Canvas, including a pre-mortem, to an authentic capstone case.",
+          "Redesign one activity from their own course and refine it through structured peer critique against a six-criterion quality rubric."
+         ],
+         "takeaway": "One redesigned activity from participants’ own courses and a written commitment for putting it into practice."
+        }
        }
       ],
       "break": false
@@ -590,6 +621,15 @@
     "country": "Qatar",
     "photo": "../wp-content/uploads/2026/05/Belkhir.jpg",
     "linkedin": "https://www.linkedin.com/in/lotfi-belkhir/",
+    "featured": false
+   },
+   {
+    "name": "Prof. Yusra Mouzughi",
+    "role": "Provost and Vice-President",
+    "org": "University of Birmingham Dubai",
+    "country": "UAE",
+    "photo": "../wp-content/uploads/2026/05/Mouzughi.jpg",
+    "linkedin": "",
     "featured": false
    },
    {
