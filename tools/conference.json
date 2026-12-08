@@ -256,6 +256,10 @@
         "role": "Director of Al Ain Campus & Director, Centre for Faculty Development and Learning Innovation, Abu Dhabi University – Moderator"
        },
        {
+        "name": "Prof. Yusra Mouzughi",
+        "role": "Provost and Vice-President, University of Birmingham Dubai, UAE"
+       },
+       {
         "name": "Prof. Khaled Assaleh",
         "role": "Vice Chancellor for Academic Affairs, Ajman University, UAE"
        },
@@ -266,10 +270,6 @@
        {
         "name": "Dr. Lotfi Belkhir",
         "role": "Chief Academic Officer and Academic Dean, Barzan University College, Qatar"
-       },
-       {
-        "name": "Prof. Yusra Mouzughi",
-        "role": "Provost and Vice-President, University of Birmingham Dubai, UAE"
        }
       ],
       "note": "",
@@ -471,6 +471,15 @@
     "featured": true
    },
    {
+    "name": "Prof. Yusra Mouzughi",
+    "role": "Provost and Vice-President",
+    "org": "University of Birmingham Dubai",
+    "country": "UAE",
+    "photo": "../wp-content/uploads/2026/05/Mouzughi.jpg",
+    "linkedin": "",
+    "featured": true
+   },
+   {
     "name": "Dr. Hamad Odhabi",
     "role": "Vice Chancellor for AI and Operational Excellence",
     "org": "Abu Dhabi University",
@@ -621,15 +630,6 @@
     "country": "Qatar",
     "photo": "../wp-content/uploads/2026/05/Belkhir.jpg",
     "linkedin": "https://www.linkedin.com/in/lotfi-belkhir/",
-    "featured": false
-   },
-   {
-    "name": "Prof. Yusra Mouzughi",
-    "role": "Provost and Vice-President",
-    "org": "University of Birmingham Dubai",
-    "country": "UAE",
-    "photo": "../wp-content/uploads/2026/05/Mouzughi.jpg",
-    "linkedin": "",
     "featured": false
    },
    {
