@@ -153,7 +153,7 @@
      },
      {
       "time": "09:55–10:45",
-      "title": "Plenary Panel Discussion 1",
+      "title": "Presidential Panel",
       "detail": "Capability, Purpose, and Future Readiness: What Should Universities Really Be Preparing Students For?",
       "people": [
        {
@@ -167,6 +167,10 @@
        {
         "name": "Prof. Karim Seghir",
         "role": "Chancellor, Ajman University, UAE"
+       },
+       {
+        "name": "Prof. Khalid Al-Begain",
+        "role": "President, Kuwait College of Science and Technology (KCST), Kuwait"
        }
       ],
       "note": "",
@@ -432,6 +436,37 @@
          ],
          "takeaway": "One redesigned activity from participants’ own courses and a written commitment for putting it into practice."
         }
+       },
+       {
+        "title": "Future-Ready for What? Designing Curricula for Judgement and Responsibility",
+        "by": "Dr Kay Hack, PFHEA, Advance HE Global Associate",
+        "presenters": [
+         [
+          "Dr Kay Hack, PFHEA",
+          "Advance HE Global Associate; Independent Higher Education Consultant, Hack Global Higher Education"
+         ]
+        ],
+        "page": "future-ready-for-what",
+        "details": {
+         "duration": "2 hours 40 minutes",
+         "audience": "Higher education faculty, programme leaders, curriculum designers and educational developers across disciplines",
+         "question": "How can universities move beyond aspirational graduate attributes to develop the human capabilities and values graduates need to navigate uncertainty, exercise sound judgement and contribute meaningfully to society?",
+         "overview": [
+          "Preparing graduates for an evolving workforce requires more than disciplinary knowledge, technical expertise and employability skills. Graduates must also be able to think critically, navigate ethical dilemmas, engage with different perspectives and act with integrity and responsibility. Yet, while these capabilities frequently feature in institutional graduate attributes, they are not always intentionally developed, progressively strengthened or meaningfully assessed within academic programmes.",
+          "This interactive, hands-on workshop explores how universities can design curricula that cultivate the human capabilities, behaviours and values underpinning graduate readiness. It challenges participants to consider not only what graduates should know and be able to do, but also how they think, make decisions and act in complex professional and societal contexts.",
+          "Through collaborative activities, participants will explore the relationship between employability and the broader purposes of higher education, using a Head, Heart and Hands approach to identify and prioritise essential graduate capabilities. Working with examples from their own programmes, they will map where these capabilities are currently developed and assessed, before designing a developmental curriculum timeline that strengthens students' critical thinking, ethical reasoning and independent judgement.",
+          "Participants will also explore how these capabilities can be made more visible to students and demonstrated through authentic learning and assessment and identify feasible opportunities for curriculum enhancement.",
+          "By the end of the workshop, participants will have developed a practical plan for strengthening the development and assessment of human capabilities and values within their own curricula."
+         ],
+         "outcomes_lead": "By the end of the workshop, participants will be able to:",
+         "outcomes": [
+          "Identify and prioritise the human capabilities, behaviours and values that underpin future graduate readiness within their disciplinary and professional contexts.",
+          "Evaluate how effectively these capabilities are currently developed and assessed within their curricula.",
+          "Design a developmental curriculum timeline that progressively strengthens students' critical thinking, ethical reasoning and independent judgement, making these capabilities visible and assessable.",
+          "Develop a practical curriculum enhancement plan to strengthen the development of human capabilities and values within their own programmes."
+         ],
+         "takeaway": "A practical curriculum enhancement plan, including a map of priority human capabilities and values, a developmental curriculum timeline and a proposed change to learning activities or assessment that can be adapted and implemented within participants' own programmes."
+        }
        }
       ],
       "break": false
@@ -505,6 +540,27 @@
     "photo": "../wp-content/uploads/2026/05/Founder.png",
     "linkedin": "https://www.linkedin.com/in/dr-narimane-hadj-hamou-6230b565/",
     "featured": true
+   },
+   {
+    "name": "Ms. Farida Aboudan",
+    "role": "Chief of Education",
+    "org": "UNESCO Regional Office for the Gulf States and Yemen",
+    "photo": "../wp-content/uploads/2026/05/farida-aboudan.png",
+    "linkedin": ""
+   },
+   {
+    "name": "Prof. Khalid Al-Begain",
+    "role": "President",
+    "org": "Kuwait College of Science and Technology (KCST), Kuwait",
+    "country": "Kuwait",
+    "photo": "../wp-content/uploads/2026/05/khalid-al-begain.jpg",
+    "linkedin": "",
+    "bio": [
+     "Professor Khalid Al-Begain is the founding President of Kuwait College of Science and Technology (KCST). He has extensive experience in higher education leadership, academic development, and research and innovation in Europe and the Middle East.",
+     "Throughout his career, he has championed the integration of education, research, entrepreneurship and industry engagement to prepare graduates for a rapidly changing world. His leadership at KCST has focused on institutional development, international academic partnerships, educational innovation and building a research-driven academic culture.",
+     "Professor Al-Begain is also President of the European Council for Modelling and Simulation (ECMS), a member of the Board of Regents of the American University of Madaba in Jordan, and a Fellow of the British Computer Society and the German Alexander von Humboldt Foundation.",
+     "His current interests include the transformation of higher education in the age of artificial intelligence, the development of future-ready graduates, and the role of universities in driving innovation and contributing to economic and societal development."
+    ]
    },
    {
     "name": "Dr. Mohammad Fteiha",
@@ -699,15 +755,6 @@
     "org": "CLICKS",
     "country": "UAE",
     "photo": "../wp-content/uploads/2026/05/udaya.png",
-    "linkedin": "",
-    "badge": "Committee Member"
-   },
-   {
-    "name": "Fatma Al Kaabi",
-    "role": "Senior Projects Administrator, Centre for Faculty Development and Learning Innovation",
-    "org": "Abu Dhabi University",
-    "country": "UAE",
-    "photo": "../wp-content/uploads/2026/05/Fatima.png",
     "linkedin": "",
     "badge": "Committee Member"
    }
