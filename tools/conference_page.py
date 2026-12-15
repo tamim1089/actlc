@@ -25,9 +25,9 @@ NAV = [("tracks", "Tracks"), ("programme", "Programme"), ("speakers", "Speakers"
 
 # Phones: every section, in page order, for the Sections sheet and the current-section label in the bar
 # (id, row label, shorter label for the bar when the row label is long)
-SHEET = [("overview", "Overview", ""), ("sponsorship", "Sponsorship", ""), ("about", "About", ""), ("tracks", "Tracks", ""), ("programme", "Programme", ""), ("speakers", "Speakers", ""),
+SHEET = [("overview", "Overview", ""), ("members", "Founding members", "Members"), ("sponsorship", "Sponsorship", ""), ("about", "About", ""), ("tracks", "Tracks", ""), ("programme", "Programme", ""), ("speakers", "Speakers", ""),
          ("acx-h-team", "Organising committee", "Committee"), ("call-for-papers", "Call for proposals", "Proposals"), ("registration", "Fees", ""),
-         ("members", "Founding members", "Members"), ("contact", "Contact", "")]
+         ("contact", "Contact", "")]
 
 I_LIST = ('<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'
           '<path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></svg>')
@@ -118,6 +118,8 @@ def conference_html(c, email):
              '</div></div></div></div></header>'
              % (esc(h["title"]), esc(h["sub"]), esc(h["when_where"]), esc(facts), reg,
                 esc(gold["logo"]), esc(gold["name"])))
+
+    o.append(members_section(c))
 
     o.append('<section class="acx-c-sec" id="sponsorship" aria-labelledby="acx-h-spo"><div class="acx-c-in">%s'
              '<h3 class="acx-c-h3">%s</h3>%s'
@@ -218,7 +220,6 @@ def conference_html(c, email):
                 kd_next, len(steps), dates, parts, "".join(spec(g) for g in cf["specs"])))
 
     o.append(fees_section(c))
-    o.append(members_section(c))
 
     ct = c["contact"]
 
