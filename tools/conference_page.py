@@ -206,11 +206,15 @@ def conference_html(c, email):
     o.append(members_section(c))
 
     so = c["sponsorship"]
+    gold = so["gold_sponsor"]
     o.append('<section class="acx-c-sec" id="sponsorship" aria-labelledby="acx-h-spo"><div class="acx-c-in">%s'
+             '<div class="acx-c-gold-sponsor"><h3 class="acx-c-h3">Gold Sponsor</h3>'
+             '<img src="%s" alt="%s" width="200" height="60" loading="lazy" decoding="async"/></div>'
              '<h3 class="acx-c-h3">%s</h3>%s'
              '<div class="acx-c-actions acx-c-spcta"><a class="acx-btn" href="mailto:%s?subject=%s">Email about sponsorship</a>'
              '</div>%s%s</div></section>'
-             % (head(so, "acx-h-spo"), esc(so["who_title"]), bullets(so["who"], ' style="columns:2;column-gap:2.5em"'),
+             % (head(so, "acx-h-spo"), esc(gold["logo"]), esc(gold["name"]), esc(so["who_title"]),
+                bullets(so["who"], ' style="columns:2;column-gap:2.5em"'),
                 email, quote("ACTLC 2027 sponsorship"), download(dl["Sponsorship Package"]["href"], "Download the sponsorship package", dl["Sponsorship Package"]["meta"]),
                 exhibit_block(so["exhibit"], dl["Exhibition Package"], email)))
 

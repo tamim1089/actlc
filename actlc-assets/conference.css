@@ -580,6 +580,8 @@
 }
 
 /* Sponsorship: exhibiting, under the sponsorship offer */
+.acx .acx-c-gold-sponsor { margin-block: 24px; }
+.acx .acx-c-gold-sponsor img { display: block; max-width: 100%; height: auto; }
 .acx .acx-c-exhibit { margin-top: calc(var(--t) * 3); padding-top: calc(var(--t) * 2); border-top: 1px solid var(--hairline); }
 .acx .acx-c-exhibit p { margin: calc(var(--t) * .8) 0 0; max-width: 62ch; font-size: var(--fs-body); line-height: 1.6; color: var(--body); }
 .acx .acx-c-exhibit .acx-c-extag, .acx .acx-c-exhibit b { font-weight: 600; color: var(--ink); }

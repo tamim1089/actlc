@@ -1057,6 +1057,10 @@
   }
  ],
  "sponsorship": {
+  "gold_sponsor": {
+   "name": "Turnitin",
+   "logo": "../actlc-assets/logos/turnitin.svg"
+  },
   "eyebrow": "Sponsorship Opportunities",
   "title": "Partner With ACTLC 2027",
   "lead": "Position your organisation at the heart of a growing community shaping the future of higher education in the Arab world.",
