@@ -60,16 +60,11 @@ def bullets(items, extra=""):
     return '<ul class="acx-c-list"%s>' % extra + "".join("<li>%s</li>" % esc(x) for x in items) + "</ul>"
 
 
-def person_id(name):
-    return re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()).strip("-")
-
-
-def card(photo, name, line, link="", big=False, bio=False):
-    pid = person_id(name)
-    bio_link = '<p><a href="#bio-%s">Read biography</a></p>' % pid if bio else ""
+def card(photo, name, line, link="", big=False):
+    pid = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()).strip("-")
     return ('<li class="acx-c-person%s" id="p-%s"><img class="acx-c-photo" src="%s" alt="" width="400" height="500" loading="lazy" decoding="async"/>'
-            '<div class="acx-c-cap"><p class="acx-c-pn">%s</p><p class="acx-c-pr">%s</p>%s</div>%s</li>'
-            % (" is-lg" if big else "", pid, esc(photo), esc(name), esc(line), bio_link, link))
+            '<div class="acx-c-cap"><p class="acx-c-pn">%s</p><p class="acx-c-pr">%s</p></div>%s</li>'
+            % (" is-lg" if big else "", pid, esc(photo), esc(name), esc(line), link))
 
 
 def person(p):
@@ -77,7 +72,7 @@ def person(p):
     if p["linkedin"]:
         link = ('<a class="acx-c-lnk" href="%s" target="_blank" rel="noopener" aria-label="%s on LinkedIn">%s</a>'
                 % (esc(p["linkedin"]), esc(p["name"]), I_LINKEDIN))
-    return card(p["photo"], p["name"], ", ".join(x for x in (p["role"], p["org"]) if x), link, p.get("featured"), bool(p.get("bio")))
+    return card(p["photo"], p["name"], ", ".join(x for x in (p["role"], p["org"]) if x), link, p.get("featured"))
 
 
 def member(m):
@@ -166,14 +161,11 @@ def conference_html(c, email):
              '<button type="button" class="acx-c-swb" data-dir="-1" aria-label="Previous speakers">%s</button>'
              '<button type="button" class="acx-c-swb" data-dir="1" aria-label="Next speakers">%s</button></div>' % (I_PREV, I_NEXT))
     sp_head = head(sp, "acx-h-spk").replace('<div class="acx-c-head">', '<div class="acx-c-head acx-c-swhead">', 1).replace("</h2>", "</h2>" + swnav, 1)
-    bios = "".join('<div class="acx-c-prose" id="bio-%s"><h3>%s</h3>%s</div>'
-                   % (person_id(p["name"]), esc(p["name"]), "".join("<p>%s</p>" % esc(text) for text in p["bio"]))
-                   for p in sp["people"] if p.get("bio"))
     o.append('<section class="acx-c-sec" id="speakers" aria-labelledby="acx-h-spk"><div class="acx-c-in">%s'
-             '<ul class="acx-c-people">%s</ul>%s'
+             '<ul class="acx-c-people">%s</ul>'
              '<div class="acx-c-head acx-c-subhead"><h2 class="acx-c-h2" id="acx-h-team">%s</h2><p class="acx-c-lead">%s</p></div>'
              '<ul class="acx-c-people acx-c-team" aria-labelledby="acx-h-team">%s</ul></div></section>'
-             % (sp_head, "".join(person(p) for p in sp["people"]), bios, esc(cm["title"]), esc(cm["lead"]),
+             % (sp_head, "".join(person(p) for p in sp["people"]), esc(cm["title"]), esc(cm["lead"]),
                 "".join(member(m) for m in cm["people"])))
 
     cf = c["cfp"]; dl = {d["title"]: d for d in c["downloads"]}
