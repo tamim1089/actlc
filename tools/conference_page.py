@@ -101,24 +101,22 @@ def conference_html(c, email):
     o.append(sections_sheet())
 
     h = c["hero"]
+    so = c["sponsorship"]
+    gold = so["gold_sponsor"]
     facts = " · ".join("%s %s" % (f["n"], f["label"].lower()) for f in c["facts"])
     o.append('<header class="acx-c-hero" id="overview"><div class="acx-c-in acx-c-herogrid"><div>'
              '<p class="acx-c-kicker">ACTLC inaugural conference</p>'
              '<h1 class="acx-c-h1">%s</h1><p class="acx-c-sub">%s</p><p class="acx-c-when">%s</p><p class="acx-c-facts">%s</p>'
              '<div class="acx-c-actions"><a class="acx-btn acx-btn-light" href="%s" target="_blank" rel="noopener">Register</a>'
              '<a class="acx-link" href="#call-for-papers">Submit a proposal &rarr;</a></div></div>'
+             '<div class="acx-c-hero-aside"><div class="acx-c-gold-sponsor">'
+             '<p>Gold Sponsor</p><img src="%s" alt="%s" width="665" height="200" decoding="async"/></div>'
              '<div class="acx-c-count" data-start="2027-02-02T09:00:00+04:00" role="timer" aria-label="Time until the conference opens" hidden>'
              '<p class="acx-c-count-h">Conference opens in</p><div class="acx-c-count-n">'
              '<div><b data-u="d">0</b><span>days</span></div><div><b data-u="h">0</b><span>hours</span></div><div><b data-u="m">0</b><span>minutes</span></div>'
-             '</div></div></div></header>'
-             % (esc(h["title"]), esc(h["sub"]), esc(h["when_where"]), esc(facts), reg))
-
-    so = c["sponsorship"]
-    gold = so["gold_sponsor"]
-    o.append('<section class="acx-c-gold-sponsor" aria-labelledby="acx-h-gold-sponsor">'
-             '<div class="acx-c-in acx-c-gold-row"><h2 id="acx-h-gold-sponsor">Gold Sponsor</h2>'
-             '<img src="%s" alt="%s" width="665" height="200" decoding="async"/></div></section>'
-             % (esc(gold["logo"]), esc(gold["name"])))
+             '</div></div></div></div></header>'
+             % (esc(h["title"]), esc(h["sub"]), esc(h["when_where"]), esc(facts), reg,
+                esc(gold["logo"]), esc(gold["name"])))
 
     ab = c["about"]
     o.append('<section class="acx-c-sec" id="about" aria-labelledby="acx-h-about"><div class="acx-c-in acx-c-2col">'
