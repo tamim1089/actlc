@@ -25,9 +25,9 @@ NAV = [("tracks", "Tracks"), ("programme", "Programme"), ("speakers", "Speakers"
 
 # Phones: every section, in page order, for the Sections sheet and the current-section label in the bar
 # (id, row label, shorter label for the bar when the row label is long)
-SHEET = [("overview", "Overview", ""), ("about", "About", ""), ("tracks", "Tracks", ""), ("programme", "Programme", ""), ("speakers", "Speakers", ""),
+SHEET = [("overview", "Overview", ""), ("sponsorship", "Sponsorship", ""), ("about", "About", ""), ("tracks", "Tracks", ""), ("programme", "Programme", ""), ("speakers", "Speakers", ""),
          ("acx-h-team", "Organising committee", "Committee"), ("call-for-papers", "Call for proposals", "Proposals"), ("registration", "Fees", ""),
-         ("members", "Founding members", "Members"), ("sponsorship", "Sponsorship", ""), ("contact", "Contact", "")]
+         ("members", "Founding members", "Members"), ("contact", "Contact", "")]
 
 I_LIST = ('<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'
           '<path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></svg>')
@@ -102,6 +102,7 @@ def conference_html(c, email):
 
     h = c["hero"]
     so = c["sponsorship"]
+    dl = {d["title"]: d for d in c["downloads"]}
     gold = so["gold_sponsor"]
     facts = " · ".join("%s %s" % (f["n"], f["label"].lower()) for f in c["facts"])
     o.append('<header class="acx-c-hero" id="overview"><div class="acx-c-in acx-c-herogrid"><div>'
@@ -117,6 +118,15 @@ def conference_html(c, email):
              '</div></div></div></div></header>'
              % (esc(h["title"]), esc(h["sub"]), esc(h["when_where"]), esc(facts), reg,
                 esc(gold["logo"]), esc(gold["name"])))
+
+    o.append('<section class="acx-c-sec" id="sponsorship" aria-labelledby="acx-h-spo"><div class="acx-c-in">%s'
+             '<h3 class="acx-c-h3">%s</h3>%s'
+             '<div class="acx-c-actions acx-c-spcta"><a class="acx-btn" href="mailto:%s?subject=%s">Email about sponsorship</a>'
+             '</div>%s%s</div></section>'
+             % (head(so, "acx-h-spo"), esc(so["who_title"]),
+                bullets(so["who"], ' style="columns:2;column-gap:2.5em"'),
+                email, quote("ACTLC 2027 sponsorship"), download(dl["Sponsorship Package"]["href"], "Download the sponsorship package", dl["Sponsorship Package"]["meta"]),
+                exhibit_block(so["exhibit"], dl["Exhibition Package"], email)))
 
     ab = c["about"]
     o.append('<section class="acx-c-sec" id="about" aria-labelledby="acx-h-about"><div class="acx-c-in acx-c-2col">'
@@ -173,7 +183,7 @@ def conference_html(c, email):
              % (sp_head, "".join(person(p) for p in sp["people"]), esc(cm["title"]), esc(cm["lead"]),
                 "".join(member(m) for m in cm["people"])))
 
-    cf = c["cfp"]; dl = {d["title"]: d for d in c["downloads"]}
+    cf = c["cfp"]
     mail = "mailto:%s?subject=%s" % (email, quote(cf["subject"].replace(" #", " ")))
     import datetime as _dt
     day = lambda s: _dt.datetime.strptime(s, "%d %B %Y").date()
@@ -209,15 +219,6 @@ def conference_html(c, email):
 
     o.append(fees_section(c))
     o.append(members_section(c))
-
-    o.append('<section class="acx-c-sec" id="sponsorship" aria-labelledby="acx-h-spo"><div class="acx-c-in">%s'
-             '<h3 class="acx-c-h3">%s</h3>%s'
-             '<div class="acx-c-actions acx-c-spcta"><a class="acx-btn" href="mailto:%s?subject=%s">Email about sponsorship</a>'
-             '</div>%s%s</div></section>'
-             % (head(so, "acx-h-spo"), esc(so["who_title"]),
-                bullets(so["who"], ' style="columns:2;column-gap:2.5em"'),
-                email, quote("ACTLC 2027 sponsorship"), download(dl["Sponsorship Package"]["href"], "Download the sponsorship package", dl["Sponsorship Package"]["meta"]),
-                exhibit_block(so["exhibit"], dl["Exhibition Package"], email)))
 
     ct = c["contact"]
 
