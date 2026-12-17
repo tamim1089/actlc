@@ -4,7 +4,7 @@ import json, os
 from . import CONTRAST, SMALL_TARGETS, SMALL_TEXT, WRONG_FONT, UNDER_BARS
 
 DATA = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "conference.json"), encoding="utf-8"))
-SHEET = ["Overview", "About", "Tracks", "Programme", "Speakers", "Organising committee", "Call for proposals", "Fees",
+SHEET = ["Overview", "About", "Tracks", "Programme", "Speakers", "Organising committee", "Key dates", "Fees",
          "Founding members", "Sponsorship", "Contact"]
 LEFT = "(s => Math.round(document.querySelector(s).getBoundingClientRect().left))"
 BARS = "Math.round(document.querySelector('.acx-local').getBoundingClientRect().bottom)"
@@ -149,7 +149,7 @@ def conference(ctx):
         return [Math.round(li.getBoundingClientRect().height), Math.round(i.width), Math.round(i.height)]; })""")
     check(len(team) == len(DATA["committee"]["people"]) and all(h >= 104 and w == 72 and ih == 90 for h, w, ih in team), f"committee: list rows with a 72x90 portrait photo {team[:3]}")
 
-    # K6 call for proposals
+    # K6 key dates
     kd = pg.evaluate("""(k => { const cs = getComputedStyle(k); return [cs.backgroundImage, cs.backgroundColor, cs.paddingTop,
         [...k.querySelectorAll('*')].filter(e => getComputedStyle(e).backdropFilter !== 'none').length]; })(document.querySelector('.acx-c-kd'))""")
     check(kd == ["none", "rgba(0, 0, 0, 0)", "0px", 0], f"key dates: no outer glass frame around the cards [image, colour, padding, blurred] = {kd}")
@@ -158,14 +158,6 @@ def conference(ctx):
     rel = pg.evaluate("[...document.querySelectorAll('.acx-c-dates [data-date]')].map(li => (li.classList.contains('is-next') ? 'next' : li.classList.contains('is-goal') ? 'goal' : 'step') + ':' + (li.querySelector('.acx-c-rel').getClientRects().length > 0))")
     check(rel and all(r.endswith(":false") for r in rel if not r.startswith("step")) and any(r.startswith("next") for r in rel) and any(r == "step:true" for r in rel),
           f"key dates: no 'in N days' on the next step (the card says it) or on the opening (the hero countdown says it) {rel}")
-    hint = pg.evaluate("getComputedStyle(document.querySelector('.acx-c-hint')).textAlign")
-    check(hint in ("left", "start"), f"proposal: the subject hint is left-aligned ({hint})")
-    specs = pg.evaluate("""[...document.querySelectorAll('.acx-c-specg dl > div')].map(d => { const t = d.querySelector('dt').getBoundingClientRect(), v = d.querySelector('dd').getBoundingClientRect(), r = d.getBoundingClientRect();
-        return [Math.round(t.left - r.left), Math.round(r.right - v.right), Math.abs(t.top - v.top) < 4]; })""")
-    nspec = sum(len(g["items"]) for g in DATA["cfp"]["specs"])
-    check(len(specs) == nspec and all(a == 16 and b == 16 and same for a, b, same in specs), f"specs: {nspec} grouped rows, label left and value right {specs[:3]}")
-    parts = pg.evaluate("document.querySelectorAll('.acx-c-parts > li').length")
-    check(parts == len(DATA["cfp"]["parts"]), f"proposal: {parts} numbered parts")
     dlh = pg.evaluate("[...document.querySelectorAll('.acx-c-dl')].map(a => [Math.round(a.getBoundingClientRect().width), Math.round(a.getBoundingClientRect().height)])")
     check(all(w == 358 and h >= 52 for w, h in dlh), f"downloads: full-width rows at least 52px {dlh}")
 

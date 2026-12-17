@@ -65,11 +65,6 @@ def conference(root):
             out.append({"k": kind, "t": p["name"], "s": ", ".join(x for x in (p.get("role"), p.get("org")) if x),
                         "b": clean(p.get("country", "")), "u": f"{C}#p-{slug(p['name'])}"})
     cf = c["cfp"]
-    out.append({"k": "Call for best practices", "t": cf["title"], "s": "Submit a proposal",
-                "b": clean(" · ".join([cf.get("lead", ""), cf.get("submit_text", "")] + [f"{p['name']}: {p['text']}" for p in cf["parts"]]
-                                    + [" ".join(it) if isinstance(it, list) else it for b in cf["blocks"] for it in b["items"]]
-                                    + [" ".join(" ".join(x).strip() for x in s["items"]) + " " + s.get("note", "") for s in cf["specs"]])),
-                "u": C + "#call-for-papers"})
     for d in cf["dates"]:
         out.append({"k": "Key date", "t": d["title"], "s": d["date"], "b": clean(d.get("text", "")), "u": C + "#call-for-papers"})
     fe = c["fees"]
@@ -115,7 +110,7 @@ def pages():
 
 
 QUICK = [("Upcoming webinars", "events/index.html"), ("Conference programme", "conference/index.html#programme"),
-         ("Speakers", "conference/index.html#speakers"), ("Call for best practices", "conference/index.html#call-for-papers"),
+         ("Speakers", "conference/index.html#speakers"), ("Conference key dates", "conference/index.html#call-for-papers"),
          ("Resources", "resources/index.html")]
 
 

@@ -21,12 +21,12 @@ def download(href, label, meta):
 
 
 NAV = [("tracks", "Tracks"), ("programme", "Programme"), ("speakers", "Speakers"),
-       ("call-for-papers", "Proposals"), ("registration", "Fees"), ("contact", "Contact")]
+       ("call-for-papers", "Key dates"), ("registration", "Fees"), ("contact", "Contact")]
 
 # Phones: every section, in page order, for the Sections sheet and the current-section label in the bar
 # (id, row label, shorter label for the bar when the row label is long)
 SHEET = [("overview", "Overview", ""), ("sponsorship", "Sponsorship", ""), ("about", "About", ""), ("tracks", "Tracks", ""), ("programme", "Programme", ""), ("speakers", "Speakers", ""),
-         ("acx-h-team", "Organising committee", "Committee"), ("call-for-papers", "Call for proposals", "Proposals"), ("registration", "Fees", ""),
+         ("acx-h-team", "Organising committee", "Committee"), ("call-for-papers", "Key dates", ""), ("registration", "Fees", ""),
          ("members", "Founding members", "Members"), ("contact", "Contact", "")]
 
 I_LIST = ('<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'
@@ -103,21 +103,20 @@ def conference_html(c, email):
     h = c["hero"]
     so = c["sponsorship"]
     dl = {d["title"]: d for d in c["downloads"]}
-    gold = so["gold_sponsor"]
+    partners = "".join('<div class="acx-c-partner %s"><p>%s</p><img src="%s" alt="%s" width="%d" height="%d" decoding="async"/></div>'
+                       % (cls, label, esc(x["logo"]), esc(x["name"]), x["w"], x["h"])
+                       for cls, label, x in (("is-gold", "Gold Sponsor", so["gold_sponsor"]), ("is-know", "Knowledge Partner", so["knowledge_partner"])))
     facts = " · ".join("%s %s" % (f["n"], f["label"].lower()) for f in c["facts"])
     o.append('<header class="acx-c-hero" id="overview"><div class="acx-c-in acx-c-herogrid"><div>'
              '<p class="acx-c-kicker">ACTLC inaugural conference</p>'
              '<h1 class="acx-c-h1">%s</h1><p class="acx-c-sub">%s</p><p class="acx-c-when">%s</p><p class="acx-c-facts">%s</p>'
-             '<div class="acx-c-actions"><a class="acx-btn acx-btn-light" href="%s" target="_blank" rel="noopener">Register</a>'
-             '<a class="acx-link" href="#call-for-papers">Submit a proposal &rarr;</a></div></div>'
-             '<div class="acx-c-hero-aside"><div class="acx-c-gold-sponsor">'
-             '<p>Gold Sponsor</p><img src="%s" alt="%s" width="665" height="200" decoding="async"/></div>'
+             '<div class="acx-c-actions"><a class="acx-btn acx-btn-light" href="%s" target="_blank" rel="noopener">Register</a></div></div>'
+             '<div class="acx-c-hero-aside"><div class="acx-c-partners">%s</div>'
              '<div class="acx-c-count" data-start="2027-02-02T09:00:00+04:00" role="timer" aria-label="Time until the conference opens" hidden>'
              '<p class="acx-c-count-h">Conference opens in</p><div class="acx-c-count-n">'
              '<div><b data-u="d">0</b><span>days</span></div><div><b data-u="h">0</b><span>hours</span></div><div><b data-u="m">0</b><span>minutes</span></div>'
              '</div></div></div></div></header>'
-             % (esc(h["title"]), esc(h["sub"]), esc(h["when_where"]), esc(facts), reg,
-                esc(gold["logo"]), esc(gold["name"])))
+             % (esc(h["title"]), esc(h["sub"]), esc(h["when_where"]), esc(facts), reg, partners))
 
     o.append('<section class="acx-c-sec" id="sponsorship" aria-labelledby="acx-h-spo"><div class="acx-c-in">%s'
              '<h3 class="acx-c-h3">%s</h3>%s'
@@ -156,8 +155,12 @@ def conference_html(c, email):
             # a workshop with its own page: the title links to it
             wt = lambda w: '<a href="%s/index.html">%s</a>' % (esc(w["page"]), esc(w["title"])) if w.get("page") else esc(w["title"])
             detail += "".join('<span class="acx-c-sd acx-c-ws"><b>%s</b>%s</span>' % (wt(w), esc(w["by"])) for w in it.get("workshops", []))
-            if it.get("people"):
-                detail += '<ul class="acx-c-sd acx-c-ppl">%s</ul>' % "".join("<li><b>%s</b>, %s</li>" % (esc(p["name"]), esc(p["role"])) for p in it["people"])
+            # the moderator sits right under the session title, in bold; the speakers follow the topic
+            mods = [p for p in it.get("people", []) if p.get("moderator")]
+            ppl = [p for p in it.get("people", []) if not p.get("moderator")]
+            detail = "".join('<b class="acx-c-sd acx-c-mod">Moderator: %s, %s</b>' % (esc(p["name"]), esc(p["role"])) for p in mods) + detail
+            if ppl:
+                detail += '<ul class="acx-c-sd acx-c-ppl">%s</ul>' % "".join("<li><b>%s</b>, %s</li>" % (esc(p["name"]), esc(p["role"])) for p in ppl)
             t0, t1 = it["time"].split("–")
             items.append('<li class="acx-c-blk %s" style="--m:%d;--g:%d"><time class="acx-c-t"><span>%s</span><span class="acx-c-to">–</span><span>%s</span></time><span class="acx-c-st">%s</span>%s%s</li>'
                          % (kind, b - a, (a - prev) if prev is not None else 0, esc(t0), esc(t1), esc(it["title"]), note, detail))
@@ -184,7 +187,6 @@ def conference_html(c, email):
                 "".join(member(m) for m in cm["people"])))
 
     cf = c["cfp"]
-    mail = "mailto:%s?subject=%s" % (email, quote(cf["subject"].replace(" #", " ")))
     import datetime as _dt
     day = lambda s: _dt.datetime.strptime(s, "%d %B %Y").date()
     ds = [day(x["date"]) for x in cf["dates"]]; opens = _dt.date(2027, 2, 2)
@@ -198,24 +200,14 @@ def conference_html(c, email):
     dates = "".join('<li data-date="%s"%s><span class="acx-c-kd-dot" aria-hidden="true"></span><time datetime="%s">%s</time>%s<span class="acx-c-rel" hidden></span></li>'
                     % (d.isoformat(), ' class="is-goal"' if d == opens else "", d.isoformat(), "%d %s %d" % (d.day, d.strftime("%b"), d.year),
                        "".join("<b>%s</b>" % esc(t) for t in ts)) for d, ts in steps)
-    kd_next = ('<div class="acx-c-kd-next acx-glass"><p class="acx-c-kd-k">Next deadline</p>'
+    kd_next = ('<div class="acx-c-kd-next acx-glass"><p class="acx-c-kd-k">Next date</p>'
                '<p class="acx-c-kd-n" hidden><span class="acx-c-kd-days"></span></p>'
                '<p class="acx-c-kd-t"><b>%s</b> <time datetime="%s">%s</time></p></div>'
                % (esc(" · ".join(nxt[1])), nxt[0].isoformat(), "%d %s %d" % (nxt[0].day, nxt[0].strftime("%B"), nxt[0].year)))
-    parts = "".join('<li><b>%s</b><span>%s</span></li>' % (esc(x["name"]), esc(x["text"])) for x in cf["parts"])
-    def spec(g):
-        return ('<div class="acx-c-specg"><h4>%s</h4><dl>%s</dl><p>%s</p></div>'
-                % (esc(g["title"]), "".join('<div><dt>%s</dt><dd><b>%s</b>%s</dd></div>' % (esc(k), esc(v), (" " + esc(u)) if u else "") for k, v, u in g["items"]), esc(g["note"])))
+    # submissions closed on 15 Dec 2026; the id stays so links already shared still land on the dates
     o.append('<section class="acx-c-sec" id="call-for-papers" aria-labelledby="acx-h-cfp"><div class="acx-c-in">%s'
-             '<div class="acx-c-cta"><a class="acx-btn" href="%s">Email your proposal</a>'
-             '<p class="acx-c-hint">The subject is filled in for you; add your track number.</p></div><div class="acx-c-dlrow">%s</div>'
-             '<h3 class="acx-c-h3 acx-c-datesh">Key dates</h3>'
-             '<div class="acx-c-kd">%s<ol class="acx-c-dates acx-glass" style="--n:%d">%s</ol></div>'
-             '<div class="acx-c-req"><div><h3 class="acx-c-h3">Your proposal, in this order <span class="acx-c-reqm">500–1,000 words</span></h3><ol class="acx-c-parts">%s</ol></div>'
-             '<div class="acx-c-specs">%s</div></div>'
-             '</div></section>'
-             % (head(cf, "acx-h-cfp"), esc(mail), download(dl["Call for Best Practices"]["href"], "Download the full call for best practices", dl["Call for Best Practices"]["meta"]),
-                kd_next, len(steps), dates, parts, "".join(spec(g) for g in cf["specs"])))
+             '<div class="acx-c-kd">%s<ol class="acx-c-dates acx-glass" style="--n:%d">%s</ol></div></div></section>'
+             % (head(cf, "acx-h-cfp"), kd_next, len(steps), dates))
 
     o.append(fees_section(c))
     o.append(members_section(c))

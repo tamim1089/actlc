@@ -57,15 +57,18 @@
 .acx .acx-c-actions { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--t) * .6) calc(var(--t) * 1.4); margin-top: calc(var(--t) * 1.6); }
 .acx .acx-c-hero .acx-link { color: var(--on-dark-link); }
 .acx .acx-c-hero-aside { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
-.acx .acx-c-gold-sponsor { display: grid; justify-items: start; gap: 12px; width: min(100%, 288px);
+.acx .acx-c-partners { display: grid; gap: 12px; }
+.acx .acx-c-partner { display: grid; justify-items: start; gap: 12px; width: min(100%, 288px);
   padding: 20px 24px; box-sizing: border-box; border-top: 4px solid #e4b84f; border-radius: 12px; background: #fff;
   box-shadow: 0 8px 24px rgba(0, 27, 34, .18); }
-.acx .acx-c-gold-sponsor p { padding: 5px 10px; border-radius: 4px; background: #f5d477;
+.acx .acx-c-partner p { padding: 5px 10px; border-radius: 4px; background: #f5d477;
   font-size: var(--fs-sub); line-height: 1.25; font-weight: 750; color: #422b00; white-space: nowrap; }
-.acx .acx-c-gold-sponsor img { display: block; width: 194px; max-width: 100%; height: auto; }
+.acx .acx-c-partner.is-know { border-top-color: var(--teal); }
+.acx .acx-c-partner.is-know p { background: var(--teal-tint-2); color: var(--teal-deep); }
+.acx .acx-c-partner img { display: block; width: 194px; max-width: 100%; height: auto; }
 @media (max-width: 760px) {
-  .acx .acx-c-gold-sponsor { grid-template-columns: auto minmax(0, 1fr); align-items: center; padding: 12px 16px; }
-  .acx .acx-c-gold-sponsor img { justify-self: end; width: 126px; }
+  .acx .acx-c-partner { grid-template-columns: auto minmax(0, 1fr); align-items: center; padding: 12px 16px; }
+  .acx .acx-c-partner img { justify-self: end; width: 126px; }
 }
 .acx .acx-c-count-h { font-size: var(--fs-sub); font-weight: 600; color: var(--on-dark-link); margin-bottom: .5em !important; }
 .acx .acx-c-count-n { display: flex; gap: calc(var(--t) * 1.6); }
@@ -113,6 +116,7 @@
 .acx .acx-c-sd { flex-basis: 100%; margin-top: .15em; font-size: var(--fs-sub); line-height: 1.45; color: var(--body); }
 .acx .acx-c-sd.acx-c-ws { margin-top: .6em; }   /* a named workshop: title on its own line, facilitator under it */
 .acx .acx-c-ws b { display: block; font-weight: 600; color: var(--ink); }
+.acx .acx-c-mod { font-weight: 600; color: var(--ink); }   /* moderator: right under the session title */
 .acx .acx-c-ppl { margin-top: .5em; margin-bottom: 0; padding: 0; list-style: none; }   /* who speaks: one person per line */
 .acx .acx-c-ppl li { margin-top: .3em; }
 .acx .acx-c-ppl b { font-weight: 600; color: var(--ink); }
@@ -155,7 +159,6 @@
 
 /* Call for best practices */
 .acx .acx-c-cta { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--t) * .6) calc(var(--t) * 1.2); }
-.acx .acx-c-hint { font-size: var(--fs-sub); color: var(--muted); }
 .acx .acx-c-dlrow { display: flex; flex-wrap: wrap; gap: calc(var(--t) * 1); }
 .acx .acx-c-dl { display: inline-flex; align-items: center; gap: .8em; margin-top: calc(var(--t) * 1); padding: .6em 1em .6em .85em; min-height: var(--tap); border: 1px solid var(--hairline); border-radius: 10px; text-decoration: none; color: var(--ink); background: var(--surface); }
 .acx .acx-c-dl svg { width: 1.4em; height: 1.4em; color: var(--teal); flex: none; }
@@ -164,7 +167,6 @@
 @media (hover: hover) { .acx .acx-c-dl:hover { border-color: var(--teal); background: var(--teal-tint); } }
 .acx .acx-c-dl:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
 .acx .acx-c-dl:active { transform: scale(.98); }
-.acx .acx-c-datesh { margin-top: calc(var(--t) * 2.2) !important; }
 /* Key dates: one glass panel. The next deadline large on the left, every step on an evenly spaced rail filled up to today.
    Glass = blur + saturate over a tinted ground, a bright top edge, a soft tinted shadow (Apple's material recipe, CSS only). */
 .acx .acx-c-kd { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(0, 2.5fr); gap: 14px; margin: calc(var(--t) * .6) 0 0; padding: 14px; border-radius: 30px;
@@ -207,24 +209,6 @@
   .acx .acx-c-dates li.is-done::before { background: var(--teal); }
   .acx .acx-c-rel { justify-self: start; }
 }
-/* Requirements: the proposal's parts in order, beside a spec sheet with the key values large */
-.acx .acx-c-req { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: calc(var(--t) * 3.5); margin-top: calc(var(--t) * 2.6); }
-.acx .acx-c-reqm { margin-left: .4em; font-weight: 500; color: var(--muted); }
-.acx .acx-c-parts { counter-reset: part; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 calc(var(--t) * 2); margin-top: calc(var(--t) * .4) !important; }
-.acx .acx-c-parts li { counter-increment: part; display: grid; grid-template-columns: calc(var(--t) * 1.6) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: .5em; padding: .75em 0; border-top: 1px solid var(--hairline); }
-.acx .acx-c-parts li::before { content: counter(part); grid-row: span 2; font-size: var(--fs-t3); line-height: 1.15; font-weight: 500; color: var(--teal); font-variant-numeric: tabular-nums; }
-.acx .acx-c-parts b { font-size: var(--fs-callout); font-weight: 600; color: var(--ink); }
-.acx .acx-c-parts span { font-size: var(--fs-sub); line-height: 1.45; color: var(--muted); }
-.acx .acx-c-specs { display: grid; gap: calc(var(--t) * 1.8); align-content: start; }
-.acx .acx-c-specg h4 { margin: 0 0 .4em; font-size: var(--fs-body); font-weight: 600; color: var(--ink); }
-.acx .acx-c-specg dl { display: flex; flex-wrap: wrap; gap: 0 calc(var(--t) * 1.4); }
-.acx .acx-c-specg dl div { flex: 1 0 auto; }
-.acx .acx-c-specg dd { white-space: nowrap; }
-.acx .acx-c-specg dl div { padding: .6em 0; border-top: 1px solid var(--hairline); }
-.acx .acx-c-specg dt { font-size: var(--fs-foot); color: var(--muted); }
-.acx .acx-c-specg dd { margin: .1em 0 0; font-size: var(--fs-sub); color: var(--body); }
-.acx .acx-c-specg dd b { font-size: var(--fs-t3); font-weight: 600; letter-spacing: -.01em; color: var(--ink); font-variant-numeric: tabular-nums; }
-.acx .acx-c-specg p { margin-top: .5em !important; font-size: var(--fs-sub); color: var(--body); }
 
 /* Fees: three plan cards, the presenter rate raised and outlined */
 .acx .acx-c-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--t) * 1); align-items: center; max-width: 1180px; margin: 0 auto; padding-top: calc(var(--t) * .8); }
@@ -278,7 +262,6 @@
 
 /* Recompose per size class (rule 19) */
 @media (max-width: 1199px) {
-  .acx .acx-c-req { grid-template-columns: minmax(0, 1fr); gap: calc(var(--t) * 2); }
   .acx .acx-c-tracks { column-gap: calc(var(--t) * 2.2); }
 }
 @media (max-width: 900px) {
@@ -298,7 +281,7 @@
   .acx .acx-c-sec { padding: calc(var(--t) * 2.4) 0; }
   .acx .acx-c-hero { padding: calc(var(--t) * 2.6) 0 calc(var(--t) * 2.4); }
   /* Tracks, proposal parts and specs: one column */
-  .acx .acx-c-tracks, .acx .acx-c-parts { grid-template-columns: minmax(0, 1fr); }
+  .acx .acx-c-tracks { grid-template-columns: minmax(0, 1fr); }
   .acx .acx-c-cal { --ppm: 1.9px; }
   /* People: two equal columns on phones */
   .acx .acx-c-people, .acx .acx-c-team { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: calc((var(--w) - var(--gap)) / 2 * 1.2) auto; }
@@ -475,13 +458,11 @@
   /* K6 Call for proposals: full-width actions, key dates without the outer glass frame, the proposal as numbered rows, specs as grouped rows */
   .acx .acx-c-cta { display: grid; gap: 8px; }
   .acx .acx-c-cta .acx-btn, .acx .acx-c-spcta .acx-btn, .acx .acx-c-contactcta .acx-btn { width: 100%; min-height: 50px; font-size: var(--fs-body); }
-  .acx .acx-c-hint { font-size: var(--fs-sub); text-align: left; }
   .acx .acx-c-dlrow { display: block; }
   .acx .acx-c-dl { display: flex; box-sizing: border-box; width: 100%; min-height: 60px; margin-top: 16px; gap: 12px; padding: 10px 16px; border: 0; border-radius: 12px; }
   .acx .acx-c-dl svg { width: 20px; height: 20px; padding: 8px; box-sizing: content-box; border-radius: 10px; background: var(--teal-tint-2); color: var(--teal-deep); }
   .acx .acx-c-dl b { font-size: var(--fs-body); line-height: 1.3; }
   .acx .acx-c-dl small { margin-top: 2px; font-size: var(--fs-sub); }
-  .acx .acx-c-datesh { margin-top: 24px !important; }
   .acx .acx-c-kd { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 0; border-radius: 0; background: none; }
   .acx .acx-c-kd .acx-glass { border: 0; border-radius: 12px; background: var(--surface); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .acx .acx-c-kd .acx-c-kd-next { gap: 2px; padding: 16px; background: var(--teal-tint); }
@@ -493,24 +474,6 @@
   .acx .acx-c-rel { font-size: var(--fs-sub); }
   /* No repeats: the Next-deadline card above already counts down to the next step, and the hero countdown is the source for the opening */
   .acx .acx-c-dates li.is-next .acx-c-rel, .acx .acx-c-dates li.is-goal .acx-c-rel { display: none; }
-  .acx .acx-c-req { gap: 24px; margin-top: 24px; }
-  .acx .acx-c-reqm { display: block; margin: 2px 0 0; font-size: var(--fs-sub); }
-  .acx .acx-c-parts { overflow: hidden; margin-top: 0 !important; border-radius: 12px; background: var(--surface); }
-  .acx .acx-c-parts li { position: relative; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; padding: 12px 16px; border: 0; }
-  .acx .acx-c-parts li + li::after { content: ""; position: absolute; top: 0; left: 56px; right: 0; height: 1px; background: var(--hairline); }
-  .acx .acx-c-parts li::before { width: 28px; height: 28px; border-radius: 50%; background: var(--teal-tint-2); color: var(--teal-deep);
-    font-size: var(--fs-sub); line-height: 28px; font-weight: 700; text-align: center; }
-  .acx .acx-c-parts b { font-size: var(--fs-body); line-height: 1.3; }
-  .acx .acx-c-parts span { margin-top: 2px; font-size: var(--fs-sub); }
-  .acx .acx-c-specs { gap: 24px; }
-  .acx .acx-c-specg h4 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; letter-spacing: -.01em; }
-  .acx .acx-c-specg dl { display: block; overflow: hidden; border-radius: 12px; background: var(--surface); }
-  .acx .acx-c-specg dl div { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 13px 16px; border: 0; }
-  .acx .acx-c-specg dl div + div::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 1px; background: var(--hairline); }
-  .acx .acx-c-specg dt { flex: none; font-size: var(--fs-body); color: var(--ink); }
-  .acx .acx-c-specg dd { margin: 0; font-size: var(--fs-body); color: var(--body); text-align: right; white-space: normal; }
-  .acx .acx-c-specg dd b { font-size: inherit; font-weight: 400; letter-spacing: 0; color: inherit; }
-  .acx .acx-c-specg p { margin: 8px 16px 0 !important; font-size: var(--fs-sub); line-height: 1.4; color: var(--muted); }
 
   /* K7 Fees: the presenter rate first, its badge inside the card; one filled button, the others outlined */
   .acx .acx-c-plans { display: flex; flex-direction: column; align-items: stretch; gap: 12px; max-width: none; padding-top: 0; }

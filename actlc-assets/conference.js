@@ -73,7 +73,7 @@
     var card = kd.querySelector('.acx-c-kd-next');
     if (next >= 0) {
       var li = steps[next], d = Math.round((at[next] - today) / DAY);
-      card.querySelector('.acx-c-kd-k').textContent = li.classList.contains('is-goal') ? 'Next' : 'Next deadline';
+      card.querySelector('.acx-c-kd-k').textContent = li.classList.contains('is-goal') ? 'Next' : 'Next date';
       card.querySelector('.acx-c-kd-days').textContent = d === 0 ? 'Today' : d === 1 ? '1 day left' : d + ' days left';
       card.querySelector('.acx-c-kd-n').hidden = false;
       card.querySelector('.acx-c-kd-t b').textContent = Array.prototype.map.call(li.querySelectorAll('b'), function (b) { return b.textContent; }).join(' · ');

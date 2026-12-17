@@ -3,8 +3,7 @@
   "title": "Learning for Impact: Agency, Future Readiness, and Purpose in Higher Education",
   "sub": "Bringing together faculty, learning designers, and academic leaders across the Arab region",
   "when_where": "2–3 February 2027 · Abu Dhabi University, Abu Dhabi Campus",
-  "register": "https://eforms.adu.ac.ae/aduicedu/atlc/",
-  "proposal": "#call-for-papers"
+  "register": "https://eforms.adu.ac.ae/aduicedu/atlc/"
  },
  "facts": [
   {
@@ -63,7 +62,7 @@
  "themes": {
   "eyebrow": "Conference Themes",
   "title": "Four Sub-Themes, One Direction",
-  "lead": "All proposals must align with one of the four sub-themes. Practice-led. Evidence-informed. 500–1,000 words.",
+  "lead": "Practice-led. Evidence-informed.",
   "items": [
    {
     "n": "01",
@@ -158,7 +157,8 @@
       "people": [
        {
         "name": "Dr. Narimane Hadj-Hamou",
-        "role": "Founder and CEO, Center for Learning Innovations and Customized Knowledge Solutions (CLICKS) – Moderator"
+        "role": "Founder and CEO, Center for Learning Innovations and Customized Knowledge Solutions (CLICKS)",
+        "moderator": true
        },
        {
         "name": "Prof. Ghassan Aouad",
@@ -197,7 +197,8 @@
       "people": [
        {
         "name": "Dr. Connie Mitchell, PFHEA",
-        "role": "Director, Teaching and Learning Center, Prince Sultan University – Moderator"
+        "role": "Director, Teaching and Learning Center, Prince Sultan University",
+        "moderator": true
        },
        {
         "name": "Dr. Hamad Odhabi",
@@ -257,7 +258,8 @@
       "people": [
        {
         "name": "Dr. Mohammad Fteiha",
-        "role": "Director of Al Ain Campus & Director, Centre for Faculty Development and Learning Innovation, Abu Dhabi University – Moderator"
+        "role": "Director of Al Ain Campus & Director, Centre for Faculty Development and Learning Innovation, Abu Dhabi University",
+        "moderator": true
        },
        {
         "name": "Prof. Yusra Mouzughi",
@@ -310,7 +312,8 @@
       "people": [
        {
         "name": "Prof. Barry O'Mahony",
-        "role": "Provost, Abu Dhabi University – Moderator"
+        "role": "Provost, Abu Dhabi University",
+        "moderator": true
        },
        {
         "name": "Prof. Norita Ahmad, SFHEA",
@@ -703,6 +706,60 @@
     "photo": "../wp-content/uploads/2026/05/james-gazzard.jpg",
     "linkedin": "https://www.linkedin.com/in/jim-gazzard-91170212/",
     "featured": false
+   },
+   {
+    "name": "Dr. Alessandro Di Lullo",
+    "role": "CEO",
+    "org": "Digital Education Council",
+    "country": "",
+    "photo": "../wp-content/uploads/2026/05/di-lullo.jpg",
+    "linkedin": "",
+    "featured": false
+   },
+   {
+    "name": "Dr. Amal Mohamed Alrayes",
+    "role": "Director, Unit for Teaching Excellence and Leadership",
+    "org": "University of Bahrain",
+    "country": "Bahrain",
+    "photo": "../wp-content/uploads/2026/05/alrayes.jpg",
+    "linkedin": "",
+    "featured": false
+   },
+   {
+    "name": "Dr. Rana Sawaya Zeitounie",
+    "role": "President",
+    "org": "University College of Bahrain",
+    "country": "Bahrain",
+    "photo": "../wp-content/uploads/2026/05/zeitounie.jpg",
+    "linkedin": "",
+    "featured": false
+   },
+   {
+    "name": "Dr. Kinan Bahnassi",
+    "role": "Senior Adviser, Policy Development",
+    "org": "Education, Human Development, and Community Council, UAE",
+    "country": "UAE",
+    "photo": "../wp-content/uploads/2026/05/bahnassi.jpg",
+    "linkedin": "",
+    "featured": false
+   },
+   {
+    "name": "Dr. Kay Hack, PFHEA",
+    "role": "Advance HE Global Associate & Independent Higher Education Consultant",
+    "org": "Hack Global Higher Education",
+    "country": "",
+    "photo": "../wp-content/uploads/2026/05/hack.jpg",
+    "linkedin": "",
+    "featured": false
+   },
+   {
+    "name": "Dr. Evgeniya Efremova",
+    "role": "Director, Hilary Ballon Center for Teaching and Learning",
+    "org": "NYU Abu Dhabi",
+    "country": "UAE",
+    "photo": "../wp-content/uploads/2026/05/efremova.jpg",
+    "linkedin": "",
+    "featured": false
    }
   ]
  },
@@ -768,10 +825,8 @@
   ]
  },
  "cfp": {
-  "eyebrow": "Call for Best Practices",
-  "title": "Share What You Actually Did",
-  "lead": "Practice-led. We are seeking proposals that showcase what was implemented, how it was done, what changed, and what others can learn.",
-  "dates_title": "Proposal Submission Deadline",
+  "title": "Key Dates",
+  "lead": "Proposal submissions closed on 15 December 2026. These are the remaining dates for authors.",
   "dates": [
    {
     "date": "15 December 2026",
@@ -792,114 +847,6 @@
     "date": "15 January 2027",
     "title": "Final Presentation Materials Due",
     "text": "PowerPoint (.pptx), 10–12 slides, 15 min presentation"
-   }
-  ],
-  "blocks": [
-   {
-    "title": "Proposal Structure (500–1,000 words)",
-    "items": [
-     "Cover page: title, sub-theme alignment, author & institution details",
-     "Context & challenge: institutional setting and problem addressed",
-     "The practice or innovation: what was designed or changed, who was involved",
-     "Implementation: how introduced, scope, scale, and timeline",
-     "Impact & evidence: outcomes, qualitative and quantitative indicators",
-     "Lessons learned & transferability: what other institutions can adapt"
-    ]
-   },
-   {
-    "title": "Submission Format",
-    "items": [
-     "File format: Word (.docx) or PDF",
-     "Length: 500–1,000 words",
-     "Font size: 11–12 pt, line spacing: 1.15–1.5",
-     "Include contact details of the corresponding author"
-    ]
-   },
-   {
-    "title": "Presentation Format",
-    "items": [
-     "15-minute showcase presentation",
-     "10–12 slides, PowerPoint (.pptx) format",
-     "Practice-focused and evidence-informed, not promotional"
-    ]
-   }
-  ],
-  "submit_title": "Ready to submit?",
-  "submit_text": "Send your proposal by email with the subject line below.",
-  "subject": "ACTLC 2027 – Best Practice Proposal – Track #",
-  "parts": [
-   {
-    "name": "Cover page",
-    "text": "title, sub-theme alignment, author & institution details"
-   },
-   {
-    "name": "Context & challenge",
-    "text": "institutional setting and problem addressed"
-   },
-   {
-    "name": "The practice or innovation",
-    "text": "what was designed or changed, who was involved"
-   },
-   {
-    "name": "Implementation",
-    "text": "how introduced, scope, scale, and timeline"
-   },
-   {
-    "name": "Impact & evidence",
-    "text": "outcomes, qualitative and quantitative indicators"
-   },
-   {
-    "name": "Lessons learned & transferability",
-    "text": "what other institutions can adapt"
-   }
-  ],
-  "specs": [
-   {
-    "title": "Your proposal",
-    "items": [
-     [
-      "Length",
-      "500–1,000",
-      "words"
-     ],
-     [
-      "File",
-      "Word or PDF",
-      ""
-     ],
-     [
-      "Font size",
-      "11–12",
-      "pt"
-     ],
-     [
-      "Line spacing",
-      "1.15–1.5",
-      ""
-     ]
-    ],
-    "note": "Include the contact details of the corresponding author."
-   },
-   {
-    "title": "Your presentation",
-    "items": [
-     [
-      "Talk",
-      "15",
-      "minutes"
-     ],
-     [
-      "Slides",
-      "10–12",
-      ""
-     ],
-     [
-      "File",
-      "PowerPoint",
-      ".pptx"
-     ]
-    ],
-    "note": "Practice-focused and evidence-informed, not promotional."
    }
   ]
  },
@@ -941,11 +888,6 @@
   "cta": "Secure your place at the region's premier teaching and learning conference."
  },
  "downloads": [
-  {
-   "title": "Call for Best Practices",
-   "text": "Full submission guidelines, sub-themes, proposal structure, and key dates",
-   "href": "files/call-for-best-practices.pdf"
-  },
   {
    "title": "Sponsorship Package",
    "text": "Gold, Silver, and Bronze partnership tiers, benefits, and contact details",
@@ -1072,7 +1014,15 @@
  "sponsorship": {
   "gold_sponsor": {
    "name": "Turnitin",
-   "logo": "../actlc-assets/logos/turnitin.svg"
+   "logo": "../actlc-assets/logos/turnitin.svg",
+   "w": 665,
+   "h": 200
+  },
+  "knowledge_partner": {
+   "name": "Advance HE",
+   "logo": "../actlc-assets/logos/advance-he.png",
+   "w": 390,
+   "h": 63
   },
   "eyebrow": "Sponsorship Opportunities",
   "title": "Partner With ACTLC 2027",
