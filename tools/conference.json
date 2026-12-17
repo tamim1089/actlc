@@ -171,6 +171,10 @@
        {
         "name": "Prof. Khalid Al-Begain",
         "role": "President, Kuwait College of Science and Technology (KCST), Kuwait"
+       },
+       {
+        "name": "Dr. Rana Sawaya Zeitounie",
+        "role": "President, University College of Bahrain, Bahrain"
        }
       ],
       "note": "",
@@ -187,6 +191,12 @@
       "time": "11:05–11:30",
       "title": "Keynote Address 2",
       "detail": "The Human Advantage in the Age of AI: Reimagining Teaching, Learning, and Assessment",
+      "people": [
+       {
+        "name": "Dr. Alessandro Di Lullo",
+        "role": "CEO, Digital Education Council"
+       }
+      ],
       "note": "",
       "break": false
      },
@@ -211,6 +221,14 @@
        {
         "name": "Dr. Nabila Al Macki, PFHEA",
         "role": "Deputy Dean (Academic Affairs), Majan University College, Oman"
+       },
+       {
+        "name": "Dr. Amal Mohamed Alrayes",
+        "role": "Director, Unit for Teaching Excellence and Leadership, University of Bahrain, Bahrain"
+       },
+       {
+        "name": "Dr. Evgeniya Efremova",
+        "role": "Director, Hilary Ballon Center for Teaching and Learning, New York University Abu Dhabi, UAE"
        }
       ],
       "note": "",
@@ -339,6 +357,17 @@
       "time": "11:55–12:40",
       "title": "Leadership Fireside Conversation",
       "detail": "What Will Define a Great University in 2035 in Times of Disruption?",
+      "people": [
+       {
+        "name": "Dr. Catherine (Kay) Hack, PFHEA",
+        "role": "Advance HE Global Associate",
+        "moderator": true
+       },
+       {
+        "name": "Dr. Kinan Bahnassi",
+        "role": "Senior Adviser, Policy Development, Education, Human Development, and Community Council, UAE"
+       }
+      ],
       "note": "",
       "break": false
      },
