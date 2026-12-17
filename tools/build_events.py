@@ -191,7 +191,7 @@ def build_home():
 def build_conference():
     import sys; sys.path.insert(0, os.path.join(ROOT, "tools"))
     from conference_page import build_conference as _bc
-    return _bc(ROOT, block_span, asset_version, EMAIL)
+    return _bc(ROOT)
 
 def build_resources():
     import sys; sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -266,13 +266,16 @@ def stamp_build():
     """One stamp for the whole build. A page opened from memory (phone tab restore, back button,
        in-app browser) asks actlc-assets/version.json for the live stamp and reloads once if it changed."""
     strip = lambda h: re.sub(r'<meta name="actlc-build"[^>]*>\n?<script id="acx-fresh">[^<]*</script>\n?', "", h)
-    pages = site_pages()
+    pages = site_pages() + ["conference/index.html"]   # the conference page has its own header and footer, so it is not in site_pages()
     texts = {p: strip(open(os.path.join(ROOT, p), encoding="utf-8").read()) for p in pages}
     sha = hashlib.sha1()
     for p in pages: sha.update(texts[p].encode())
     for n in sorted(os.listdir(os.path.join(ROOT, "actlc-assets"))):
         f = os.path.join(ROOT, "actlc-assets", n)
         if os.path.isfile(f) and n != "version.json": sha.update(open(f, "rb").read())
+    base = os.path.join(ROOT, "conference", "assets")
+    for d, _, fs in sorted(os.walk(base)):
+        for n in sorted(fs): sha.update(open(os.path.join(d, n), "rb").read())
     v = sha.hexdigest()[:12]
     for p in pages:
         rel = "../" * p.count("/")

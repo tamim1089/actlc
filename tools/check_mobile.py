@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phone-width checks for the mobile version, and a desktop guard. Needs a local server:
      python3 -m http.server 8899 &
-     python3 tools/check_mobile.py [--only chrome,home,events,conference,resources,registration] [--shots DIR]
+     python3 tools/check_mobile.py [--only chrome,home,events,resources,registration] [--shots DIR]
      python3 tools/check_mobile.py --baseline DIR       # save 1440px screenshots of every public page
      python3 tools/check_mobile.py --desktop-diff DIR   # compare against them; prints DESKTOP_SAME
    Prints MOBILE_OK only when every selected check passes."""
@@ -16,7 +16,7 @@ A = ap.parse_args(); ONLY = set(filter(None, A.only.split(",")))
 run = lambda s: not ONLY or s in ONLY
 BASE = A.base
 PAGES = {"home": "/index.html", "events": "/events/index.html", "designing": "/events-main/designing-ai-ready-graduates/index.html",
-         "teaching": "/events-main/teaching-the-learner-not-the-label/index.html", "conference": "/conference/index.html",
+         "teaching": "/events-main/teaching-the-learner-not-the-label/index.html",
          "resources": "/resources/index.html", "registration": "/registration/index.html"}
 CLOCK = dt.datetime(2026, 10, 22, 12, 0, tzinfo=dt.timezone(dt.timedelta(hours=4)))   # fixed, so screenshots compare
 fails = []

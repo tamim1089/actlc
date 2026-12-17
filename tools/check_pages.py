@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Browser checks for the ACTLC pages we generate or restyle. Needs a local server:
      python3 -m http.server 8899 &
-     python3 tools/check_pages.py [--only layout,states,tz,motion,header,footer,panel,home,font,conference,resources,search,board,fresh] [--shots DIR]
+     python3 tools/check_pages.py [--only layout,states,tz,motion,header,footer,panel,home,font,resources,search,board,fresh] [--shots DIR]
    Prints CHECKS_PASSED only when every selected check passes."""
 import argparse, datetime as dt, os, sys
 from playwright.sync_api import sync_playwright
@@ -17,7 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EVENTS = {"list": "/events/index.html",
           "designing": "/events-main/designing-ai-ready-graduates/index.html",
           "teaching": "/events-main/teaching-the-learner-not-the-label/index.html"}
-CHROME = {"home": "/index.html", "conference": "/conference/index.html", **EVENTS}
+CHROME = {"home": "/index.html", **EVENTS}   # the conference page has its own design: tools/check_conference.py
 VIEWPORTS = [(1920, 1080), (1280, 800), (390, 844)]
 UAE = dt.timezone(dt.timedelta(hours=4))
 TODAY = NOW.astimezone(UAE)                       # the clock the pages were built at; time checks follow the data
@@ -215,64 +215,6 @@ with sync_playwright() as p:
             ok = pg.evaluate("[...document.fonts].some(f => f.family.replace(/\"/g,'') === 'Inter' && f.status === 'loaded')")
             check(ok, f"{name}: local Inter webfont loaded"); pg.context.close()
 
-    if run("conference"):
-        print("\n== Conference page (tools/DESIGN-RULES.md) ==")
-        C = CHROME["conference"]
-        for w, h in VIEWPORTS:
-            pg = page(b, C, w, h); tag = f"conference @{w}"
-            sw = pg.evaluate("document.documentElement.scrollWidth"); check(sw <= w, f"{tag}: no horizontal scroll ({sw}px)")
-            fonts = pg.evaluate("""() => [...new Set([...document.querySelectorAll('.acx-conf *')].filter(e => e.offsetParent && [...e.childNodes].some(n => n.nodeType===3 && n.textContent.trim()))
-                .map(e => getComputedStyle(e).fontFamily.split(',')[0].replace(/["']/g,'').trim()))]""")
-            check(fonts == ["Inter"], f"{tag}: one typeface {fonts}")
-            tiny = pg.evaluate("""() => [...document.querySelectorAll('.acx-conf *')].filter(e => e.offsetParent && [...e.childNodes].some(n => n.nodeType===3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 13).map(e => e.textContent.trim().slice(0,20)).slice(0,5)""")
-            check(not tiny, f"{tag}: no text below 13px {tiny or ''}")
-            bad = pg.evaluate(CONTRAST, ".acx-conf *"); check(not bad, f"{tag}: WCAG contrast {[(x['t'], x['r']) for x in bad][:6] or ''}")
-            small = pg.evaluate("[...document.querySelectorAll('.acx-conf .acx-btn, .acx-conf .acx-tab, .acx-conf .acx-link, .acx-local-links a')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 40).length")
-            check(small == 0, f"{tag}: controls >= 40px tall ({small} smaller)")
-            if w == 1920:
-                ht = pg.evaluate("document.documentElement.scrollHeight"); check(ht <= 11500, f"{tag}: page shorter than before ({ht}px, was 14242)")
-                bar = pg.evaluate("(e => e.scrollWidth <= e.clientWidth)(document.querySelector('.acx-local-links'))"); check(bar, f"{tag}: section bar fits, nothing cut off")
-                wrap = pg.evaluate("[...document.querySelectorAll('.acx-c-t')].filter(t => (e => new Set([...(r => (r.selectNodeContents(e), r))(document.createRange()).getClientRects()].map(x => Math.round(x.top))).size)(t) > 1).length")
-                check(wrap == 0, f"{tag}: programme times on one line ({wrap} wrapped)")
-            pg.context.close()
-        pg = page(b, C, 1920, 1080)
-        regs = pg.evaluate("[...document.querySelectorAll('a')].filter(a => /^Register$/.test(a.textContent.trim()) && a.closest('.acx-conf')).length")
-        check(regs == 5, f"conference: Register appears {regs}x (bar, hero, one per price card)")
-        plans = pg.evaluate("[document.querySelectorAll('.acx-c-plan').length, document.querySelectorAll('.acx-c-plan.is-hi .acx-c-plan-badge').length, document.querySelectorAll('.acx-c-plan .acx-btn-light').length]")
-        check(plans == [3, 1, 1], f"conference: 3 price cards, one raised with a badge and the only filled button {plans}")
-        big = pg.evaluate("(() => { const p = [...document.querySelectorAll('#speakers > div > .acx-c-people > li')]; const w = e => e.getBoundingClientRect().width; return [p.filter(e => e.classList.contains('is-lg')).length, Math.round(w(p[0]) / w(p[4]) * 10) / 10]; })()")
-        check(big[0] == 4 and 1.15 <= big[1] <= 1.35, f"conference: top row of four speakers at about 1.25x, no strong hierarchy {big}")
-        cover = pg.evaluate("[...document.querySelectorAll('.acx-c-person')].filter(li => { const p = li.querySelector('.acx-c-photo').getBoundingClientRect(), c = li.querySelector('.acx-c-cap').getBoundingClientRect(); return c.top < p.bottom - 1; }).length")
-        check(cover == 0, f"conference: names sit under the photos, never on a face ({cover} overlap)")
-        lg = pg.evaluate("Math.round(document.querySelector('.acx-c-logos img[alt=\"CLICKS\"], .acx-c-logos img').getBoundingClientRect().height)")
-        mq = pg.evaluate("[getComputedStyle(document.querySelector('.acx-c-mtrack')).animationName, document.querySelectorAll('.acx-c-logos[aria-hidden=true]').length]")
-        check(lg >= 80 and mq == ["acx-marquee", 1], f"conference: logos move in a strip, {lg}px tall, copy hidden from screen readers {mq}")
-        check(pg.evaluate("document.querySelectorAll('video, #cd, .conf-page, .acx-conf form').length") == 0, "conference: no video, countdown, old template or fake form")
-        venue = pg.evaluate("[document.querySelector('.acx-c-when').textContent, [...document.querySelectorAll('.acx-c-dayv')].map(e => e.textContent)]")
-        check("Abu Dhabi University, Abu Dhabi Campus" in venue[0] and all(v == "Abu Dhabi University, Abu Dhabi Campus" for v in venue[1]), f"conference: venue is ADU Abu Dhabi Campus in hero and agenda {venue}")
-        stray = pg.evaluate("[...document.querySelectorAll('.acx-conf *')].filter(e => !e.closest('.acx-c-pr') && [...e.childNodes].some(n => n.nodeType === 3 && /Al Ain|UAEU|United Arab Emirates University \\(/.test(n.textContent))).map(e => e.textContent.trim().slice(0, 60))")
-        check(not stray, f"conference: no UAEU or Al Ain venue left (job titles excepted) {stray}")
-        hp = pg.evaluate("fetch('../index.html').then(r => r.text()).then(t => [t.includes('logos/cards/ADU.webp'), t.includes('logos/cards/UAEU')])")
-        check(hp == [True, False], f"home: the host strip is on the ADU card, not UAEU {hp}")
-        txt = pg.inner_text("body"); check("Two campuses" not in txt and "Message sent" not in txt and "Targeted Speakers" not in txt, "conference: no stale or invented claims")
-        check(pg.is_visible("#acx-day-1") and pg.is_visible("#acx-day-2"), "conference: wide screens show both days side by side")
-        pg.context.close()
-        pg = page(b, C, 1000, 900)
-        check(pg.is_visible("#acx-day-1") and pg.is_visible("#acx-day-2") and not pg.query_selector(".acx-c-tabs"), "conference: both days shown at every width, no tabs")
-        hidden = pg.evaluate("document.querySelectorAll('.acx-conf details:not([open])').length")
-        check(hidden == 0, f"conference: nothing important behind a click ({hidden} closed disclosures)")
-        prop = pg.evaluate("(() => { const b = [...document.querySelectorAll('#acx-day-1 .acx-c-blk')]; const h = e => e.getBoundingClientRect().height; return Math.round(h(b.find(x => x.classList.contains('is-par'))) / h(b[1]) * 10) / 10; })()")
-        check(prop >= 3, f"conference: programme block height follows session length (180 vs 25 min -> {prop}x)")
-        kd = pg.evaluate("[document.querySelector('.acx-c-kd-days').textContent, document.querySelectorAll('.acx-c-dates [data-date]').length, document.querySelectorAll('.acx-c-rel:not([hidden])').length, document.querySelectorAll('.acx-c-dates .is-next').length]")
-        check(kd[0].endswith("days left") or kd[0] in ("Today", "1 day left"), f"conference: key dates lead with the days left to the next deadline {kd}")
-        check(kd[1] == kd[2] and kd[3] == 1, f"conference: one step per date (same-day items share one), each says how far away it is, one is next {kd}")
-        low = pg.evaluate(CONTRAST, ".acx-c-kd *"); check(not low, f"conference: key dates text contrast on glass {low[:3]}")
-        wrapped = pg.evaluate("[...document.querySelectorAll('.acx-c-dates time, .acx-c-t, .acx-c-tabs .acx-tab')].filter(e => e.offsetParent && (e => new Set([...(r => (r.selectNodeContents(e), r))(document.createRange()).getClientRects()].map(x => Math.round(x.top))).size)(e) > 1).length")
-        check(wrapped == 0, f"conference: dates and times never split across lines ({wrapped})")
-        pg.context.close()
-        c2 = b.new_context(viewport={"width": 1280, "height": 900}, java_script_enabled=False); pg = c2.new_page(); pg.goto(BASE + C)
-        check(pg.is_visible("#acx-day-1") and pg.is_visible("#acx-day-2"), "conference: without JavaScript both days are listed"); c2.close()
-
     if run("motion"):
         print("\n== Reduced motion ==")
         pg = page(b, EVENTS["list"], reduced_motion="reduce")
@@ -334,7 +276,7 @@ with sync_playwright() as p:
         pg.keyboard.press("/"); pg.wait_for_selector(".acx-sd[open]"); pg.keyboard.press("Control+a"); pg.keyboard.type("barry"); pg.wait_for_timeout(100)
         pg.keyboard.press("Enter"); pg.wait_for_load_state("load"); pg.wait_for_timeout(600)
         check(pg.url.endswith("/conference/index.html#p-prof-barry-o-mahony"), f"search: '/' opens search, Enter goes to the result ({pg.url.split('8899')[-1]})")
-        IN_VIEW = "(t => t && t.getBoundingClientRect().top >= document.getElementById('masthead').getBoundingClientRect().bottom && t.getBoundingClientRect().top < innerHeight / 2)(document.querySelector(':target'))"
+        IN_VIEW = "(t => t && t.getBoundingClientRect().top >= (document.getElementById('masthead') || document.getElementById('bar')).getBoundingClientRect().bottom && t.getBoundingClientRect().top < innerHeight / 2)(document.querySelector(':target'))"
         try: pg.wait_for_function(IN_VIEW, timeout=3000); ok = True
         except Exception: ok = False
         tgt = pg.evaluate("(t => t && [Math.round(t.getBoundingClientRect().top), innerHeight])(document.querySelector(':target'))")
@@ -372,7 +314,7 @@ with sync_playwright() as p:
         def serve(route):
             if live["v"] is None: route.continue_()
             else: route.fulfill(status=200, content_type="application/json", body='{"v": "%s"}' % live["v"])
-        for path in (CHROME["home"], CHROME["conference"], EVENTS["list"]):
+        for path in (CHROME["home"], EVENTS["list"]):
             c = b.new_context(viewport={"width": 390, "height": 844}); pg = c.new_page(); navs = []
             pg.on("framenavigated", lambda f: f == pg.main_frame and navs.append(f.url)); pg.route("**/version.json*", serve)
             live["v"] = None; pg.goto(BASE + path, wait_until="load"); pg.wait_for_timeout(500)

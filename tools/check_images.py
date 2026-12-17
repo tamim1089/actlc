@@ -13,9 +13,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--weight", action="store_true"); ap.add_argument("--markup", action="store_true"); ap.add_argument("--sizes", action="store_true")
 ap.add_argument("--base", default="http://localhost:8899")
 A = ap.parse_args()
-LIMIT = {"index.html": 900, "conference/index.html": 900}           # KB; every other page 400
+LIMIT = {"index.html": 900}           # KB; every other page 400
 BEFORE = {"index.html": 640, "events/index.html": 209, "events-main/designing-ai-ready-graduates/index.html": 209,
-          "events-main/teaching-the-learner-not-the-label/index.html": 209, "conference/index.html": 7400,
+          "events-main/teaching-the-learner-not-the-label/index.html": 209,
           "resources/index.html": 261, "registration/index.html": 70}   # KB, measured the same way on main 5c16896 (before images.py)
 
 SCROLL = """async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 60)); }
