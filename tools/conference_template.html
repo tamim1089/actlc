@@ -19,16 +19,26 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/mark.png">
 <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../actlc-assets/site.css?v={{V_SITE}}">
 <link rel="stylesheet" href="assets/style.css?v={{V_CSS}}">
 <script type="application/ld+json">{{LD}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar" id="bar"><div class="wrap">
-  <a class="home" href="../index.html" aria-label="Arab Teaching and Learning Consortium, home page"><img class="w" src="assets/img/logo-white.png" width="520" height="193" alt=""><img class="c" src="assets/img/logo.png" width="389" height="136" alt=""></a>
-  <nav aria-label="Sections">{{TOP}}</nav>
-  <a class="btn" href="{{REG}}" target="_blank" rel="noopener">Register</a>
+<header class="top"><div class="wrap">
+  <a class="home" href="../index.html" aria-label="Arab Teaching and Learning Consortium, home page"><img src="assets/img/logo.png" width="389" height="136" alt=""></a>
+  <nav aria-label="ACTLC website"><ul>{{MENU}}</ul></nav>
+  <a class="find header-search-link" href="#" aria-label="Search the site"><i class="gl" aria-hidden="true">&#xef10;</i></a>
+  <a class="in2" href="../wp-login.php">Sign in</a><a class="btn line" href="../registration/index.html">Sign up</a>
+  <a class="btn reg" href="{{REG}}" target="_blank" rel="noopener">Register</a>
+  <button class="burger" type="button" popovertarget="menu"><i class="gl" aria-hidden="true">&#xedb1;</i>Menu</button>
 </div></header>
+<nav class="drawer" id="menu" popover aria-label="ACTLC website menu"><ul>{{DRAWER}}</ul></nav>
+<div class="bar" id="bar"><div class="wrap">
+  <a class="here" href="#overview">Conference 2027</a>
+  <nav aria-label="On this page">{{TOP}}</nav>
+  <a class="btn" href="{{REG}}" target="_blank" rel="noopener">Register</a>
+</div></div>
 
 <main id="main">
 <section class="hero" id="overview">
@@ -78,14 +88,15 @@
   <p class="help">The buttons open Abu Dhabi University's registration form. Choose the same category there, then continue to payment. If you need help, <a href="https://wa.me/971588077539" target="_blank" rel="noopener">message us on WhatsApp</a> or <a href="mailto:{{MAIL}}">send an email</a>.</p>
 </div></section>
 
-<section class="mem wrap" id="members" aria-labelledby="h-mem">
-  <figure><img src="assets/img/launch.webp" width="1350" height="530" alt="Nine people standing behind a long table on stage at the consortium launch" loading="lazy"><figcaption>The consortium portal is launched at the MENA Higher Education Leadership Forum, April 2024.</figcaption></figure>
-  <h2 id="h-mem">Founding members</h2>
+<section class="mem" id="members" aria-labelledby="h-mem">
+  <div class="wrap"><figure class="open"><img src="assets/img/launch.webp" width="1350" height="530" alt="Nine people standing behind a long table on stage at the consortium launch" loading="lazy"><figcaption>The consortium portal is launched at the MENA Higher Education Leadership Forum, April 2024.</figcaption></figure>
+  <h2 id="h-mem">Founding members</h2></div>
   <ul class="logos">{{LOGOS}}</ul>
 </section>
 
 <section class="venue" id="venue" aria-labelledby="h-ven">
-  <div><h2 id="h-ven">Venue</h2><p><b>Abu Dhabi University</b><br>Abu Dhabi Campus<br>Khalifa City, Abu Dhabi</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Abu+Dhabi+University+Khalifa+City+Abu+Dhabi" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
+  <div><iframe class="map" src="https://www.google.com/maps?q=Abu+Dhabi+University,+Khalifa+City,+Abu+Dhabi&amp;ll=24.3649,54.5608&amp;z=15&amp;hl=en&amp;output=embed" title="Google map of Abu Dhabi University, Abu Dhabi Campus" loading="lazy" allowfullscreen></iframe>
+  <div class="at"><h2 id="h-ven">Venue</h2><p><b>Abu Dhabi University</b><br>Abu Dhabi Campus<br>Khalifa City, Abu Dhabi</p><a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Abu+Dhabi+University,+Khalifa+City,+Abu+Dhabi" target="_blank" rel="noopener">Get directions</a></div></div>
   <figure><img src="assets/img/auditorium.webp" width="1250" height="938" alt="Rows of seats facing the stage in the campus auditorium" loading="lazy"><figcaption>The auditorium on the Abu Dhabi Campus</figcaption></figure>
 </section>
 
@@ -112,6 +123,7 @@
 <nav class="tabs" aria-label="Sections">{{TABS}}</nav>
 <dialog class="sheet" id="sheet" closedby="any" aria-labelledby="sheet-h"><button class="close" type="button" data-close>Close{{X}}</button><div id="sheet-in"></div></dialog>
 <script type="application/json" id="data">{{DATA}}</script>
+<script src="../actlc-assets/search.js?v={{V_SEARCH}}" data-index="../actlc-assets/search-index.json?v={{V_INDEX}}" defer></script>
 <script src="assets/app.js?v={{V_JS}}" defer></script>
 </body>
 </html>

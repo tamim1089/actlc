@@ -4,9 +4,9 @@
 /* Page title and column: the same as the events list */
 .acx-page-res .entry-header { max-width: 1140px; margin-left: auto; margin-right: auto; }
 .acx-page-res .entry-header .entry-title {
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-  font-size: clamp(34px, calc(24px + 1.25vw), 48px) !important;
-  font-weight: 700 !important; letter-spacing: -0.022em; line-height: 1.08; -webkit-font-smoothing: antialiased;
+  font-family: var(--serif) !important;
+  font-size: clamp(36px, 3.6vw, 52px) !important;
+  font-weight: 400 !important; letter-spacing: -0.015em; color: var(--ink) !important; line-height: 1.08; -webkit-font-smoothing: antialiased;
 }
 @media (min-width: 901px) {
   .acx-res-root, .acx-page-res .entry-header {
@@ -51,7 +51,7 @@
    full-width lines: authors (ten names would make a tall thin column beside the page), the citation, the DOI
    as its own tappable line, the summary, and the two actions side by side. */
 @media (max-width: 760px) {
-  body.acx-page-res { background: #f6f8fa; }                                   /* --ground: white groups read on it */
+  body.acx-page-res { background: #fbf6ea; }                                   /* --ground: white groups read on it */
   .acx-page-res #content.site-content { padding-left: 0 !important; padding-right: 0 !important; }
   .acx-page-res #primary { padding: 20px 16px 32px !important; }
   .acx-page-res .entry-header { margin: 0 0 8px !important; }
@@ -61,7 +61,7 @@
   .acx .acx-res-lead { font-size: var(--fs-body); line-height: 1.47; }
   .acx .acx-res-group { margin-top: 32px; }
   .acx .acx-res-group > .acx-h2 { margin: 0 16px 8px; font: 600 15px/1.3 var(--font); letter-spacing: 0; color: var(--muted); }   /* same group header as the events list */
-  .acx .acx-res-list { overflow: hidden; border-radius: 12px; background: var(--surface); }
+  .acx .acx-res-list { overflow: hidden; border-radius: 6px; background: var(--surface); }
 
   .acx .acx-res { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 14px; align-items: start; padding: 16px; border-top: 0; }
   .acx .acx-res + .acx-res::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 1px; background: var(--hairline); }
@@ -84,7 +84,7 @@
   .acx .acx-res-by + .acx-res-sum { margin-top: 12px; }
 
   .acx .acx-res .acx-act { display: flex; flex-wrap: wrap; justify-self: stretch; gap: 10px; margin-top: 16px; }
-  .acx .acx-res .acx-act > a { flex: 1 1 auto; min-height: 44px; padding: 0 18px !important; border-radius: 22px; font: 600 var(--fs-callout)/1.2 var(--font); justify-content: center; text-decoration: none; }
+  .acx .acx-res .acx-act > a { flex: 1 1 auto; min-height: 44px; padding: 0 18px !important; border-radius: 6px; font: 600 var(--fs-callout)/1.2 var(--font); justify-content: center; text-decoration: none; }
   .acx .acx-res .acx-btn { background: var(--teal); color: #fff; }
   .acx .acx-res-dl { display: inline-flex; align-items: center; background: var(--teal-tint); color: var(--teal-deep); white-space: nowrap; }
   .acx .acx-res-meta { font-weight: 500; }

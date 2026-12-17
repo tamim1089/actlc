@@ -29,7 +29,7 @@ with sync_playwright() as pw:
         check(p.evaluate("document.documentElement.scrollWidth - innerWidth") == 0, f"{w}: no sideways scroll")
         check(p.locator("#cards > li").count() == len(c["speakers"]["people"]) and p.locator(".in").count() == len(c["speakers"]["people"]), f"{w}: every speaker has a card and a LinkedIn link")
         check(p.evaluate("[...document.querySelectorAll('.opts button')].filter(b => b.getClientRects().length).every(b => b.getBoundingClientRect().width > 220)"), f"{w}: track and workshop titles use the full column")
-        form = c["hero"]["register"]; check(p.evaluate("f => [...document.querySelectorAll('.btn')].every(a => a.href === f)", form), f"{w}: every Register button opens the registration form")
+        form = c["hero"]["register"]; check(p.evaluate("f => [...document.querySelectorAll('.btn:not(.line)')].every(a => a.href === f)", form), f"{w}: every Register button opens the registration form")
         for n, t in enumerate(c["fees"]["tiers"]): check(f"{float(t['price']) * 1.05:.2f}" in p.locator(".pass").nth(n).inner_text(), f"{w}: {t['name']} shows its total with VAT")
         p.evaluate("scrollTo(0, 0)"); p.locator(".card").first.click(); p.wait_for_timeout(600); o = p.evaluate("document.querySelector('#sheet').open"); p.go_back(); p.wait_for_timeout(400)
         check(o and not p.evaluate("document.querySelector('#sheet').open") and p.url.startswith(C), f"{w}: a speaker opens, the Back button closes it")

@@ -44,10 +44,11 @@
   // Dates for presenters: only the ones still to come
   const left = $$('.kd li').filter(li => { li.hidden = new Date(li.dataset.d + 'T23:59:59+04:00') < new Date(); return !li.hidden; }); if (!left.length) $('#call-for-papers').hidden = true;
 
+  $$('#menu a').forEach(a => a.addEventListener('click', () => $('#menu').hidePopover && $('#menu').hidePopover()));
   const bar = $('#bar'), links = $$('.bar nav a, .tabs a'), secs = [...new Set(links.map(a => a.hash))].map(h => $(h));
   const spy = () => { bar.classList.toggle('on', scrollY > 24); let cur = ''; for (const s of secs) if (s.getBoundingClientRect().top < innerHeight * .35) cur = '#' + s.id; if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = '#contact'; links.forEach(a => a.hash === cur ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
   addEventListener('scroll', () => requestAnimationFrame(spy), { passive: true }); spy();
-  const regs = new Set(), io = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? regs.add(x.target) : regs.delete(x.target)); document.documentElement.classList.toggle('reg-seen', regs.size > 0); }, { rootMargin: '-76px 0px 0px' }); $$('.hero .btn.big, .pass.main .btn, footer .btn.big').forEach(b => io.observe(b));
+  const regs = new Set(), io = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? regs.add(x.target) : regs.delete(x.target)); document.documentElement.classList.toggle('reg-seen', regs.size > 0); }, { rootMargin: '-132px 0px 0px' }); $$('.hero .btn.big, .pass.main .btn, footer .btn.big').forEach(b => io.observe(b));
 
   // On the conference days: mark the session that is running (try ?at=2027-02-03T09:40+04:00)
   const at = new URLSearchParams(location.search).get('at'), live = () => { const n = at ? new Date(at.replace(' ', '+')) : new Date(); $$('.day li[id]').forEach(s => s.classList.toggle('now', n >= new Date(s.dataset.a) && n < new Date(s.dataset.b))); return n; };

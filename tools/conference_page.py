@@ -7,6 +7,33 @@ from search_index import slug as site_slug   # the same ids the site search link
 URL = "https://ac-tlc.org/conference/"
 
 
+GLYPH = dict(calendar="e803", users="e95d", bolt="edbf", feather="ee6d", text="ef3e", gem="eea7", phone="eeee", article="eda9",
+             user="ef52", **{"file-doc": "ee7a", "poll-h": "eefc", "user-avatar": "ef53", "user-badge": "ef54", "user-friends": "ef5a"})   # in assets/fonts/icons.woff2
+
+
+def site_menu(ROOT):
+    """The home page's own menu (same words, links, order and icons), as (laptop bar, phone menu) markup."""
+    from home_mobile import esc, parse, squash
+    h = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    i = h.index('<ul class="primary-menu'); ul = parse(h[i:h.index("</nav>", i)]).first("ul")
+    def item(li):
+        a = li.first("a"); kind = next(c[8:] for c in a.first("i").cls() if c.startswith("bb-icon-") and c != "bb-icon-l")
+        href = a.attrs.get("href"); href = href and (href[href.index("#"):] if href.startswith("conference/") and "#" in href else "../" + href)
+        return href, f'<i class="gl" aria-hidden="true">&#x{GLYPH[kind]};</i><span>{esc(squash(a.first("span").text()))}</span>'
+    kids = lambda n, t: [k for k in n.kids if getattr(k, "tag", None) == t]
+    bar, drawer = [], ['<li><a href="../index.html"><span>Home</span></a></li><li><a class="header-search-link" href="#"><i class="gl" aria-hidden="true">&#xef10;</i><span>Search</span></a></li>']
+    for li in kids(ul, "li"):
+        href, lab = item(li); sub = li.first("ul"); cur = ' aria-current="page"' if href == "../conference/index.html" else ""
+        subs = "".join('<li><a href="%s">%s</a></li>' % item(x) for x in kids(sub, "li")) if sub else ""
+        head = f'<a href="{href}"{cur}>{lab}</a>' if href else f'<button type="button">{lab}</button>'
+        bar.append(f'<li class="{"has" if subs else ""}">{head}{f"<ul>{subs}</ul>" if subs else ""}</li>')
+        if cur: continue                                   # already on this page: its links are the tab bar
+        drawer.append(subs.replace("<span>All</span>", "<span>All members</span>") or f"<li>{head}</li>")   # no "Members" heading above it here
+    assert len(bar) == 5, "the home page menu changed"
+    drawer.append('<li><a href="../registration/index.html"><span>Create an account</span></a></li>')
+    return "".join(bar), "".join(drawer)
+
+
 def build_conference(ROOT):
     c = json.load(open(os.path.join(ROOT, "tools", "conference.json"), encoding="utf-8"))
     e = lambda s: html.escape(s or "", quote=True)
@@ -92,6 +119,7 @@ def build_conference(ROOT):
         k = min(1.15, max(.5, (1.5 / (l["w"] / l["h"])) ** .5))
         logos += f'<li><img src="../{l["logo"]}" alt="{e(l["name"])}" width="{l["w"]}" height="{l["h"]}" style="--k:{k:.2f}" loading="lazy"></li>'
 
+    MENU, DRAWER = site_menu(ROOT)
     NAV = [("programme", "Programme", "cal"), ("speakers", "Speakers", "people"), ("registration", "Fees", "tag"), ("venue", "Venue", "pin"), ("contact", "Contact", "mail")]
     data = dict(people={k: dict(n=p["name"], l=line(p), li=p["linkedin"], on=appear[k]) for k, p in BY.items()}, ws=W, tr=T, dates=DAYS)
     ver = lambda f: hashlib.sha1(open(os.path.join(ROOT, "conference/assets", f), "rb").read()).hexdigest()[:10]
@@ -104,7 +132,7 @@ def build_conference(ROOT):
     js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
     t = open(os.path.join(ROOT, "tools", "conference_template.html"), encoding="utf-8").read()
     for k, v in dict(REG=e(REG), MAIL=MAIL, ABOUT=e(c["about"]["body"][0].split(" \u2014 ")[0] + "."), QUESTIONS="".join(qs), DAYS="".join(days), CARDS=cards, N=str(N), FEES=fees, DATES=dates, TEAM=team, LOGOS=logos,
-        TOP="".join(f'<a href="#{i}">{l}</a>' for i, l, _ in NAV), TABS="".join(f'<a href="#{i}">{ic(k)}<span>{l}</span></a>' for i, l, k in NAV), X=ic("x"), I_DATE=ic("cal"), I_PLACE=ic("pin"), I_FEE=ic("cash"), DATA=js(data), DESC=e(DESC), URL=URL, LD=js(LD), V_CSS=ver("style.css"), V_JS=ver("app.js")).items():
+        TOP="".join(f'<a href="#{i}">{l}</a>' for i, l, _ in NAV), TABS="".join(f'<a href="#{i}">{ic(k)}<span>{l}</span></a>' for i, l, k in NAV), X=ic("x"), I_DATE=ic("cal"), I_PLACE=ic("pin"), I_FEE=ic("cash"), DATA=js(data), DESC=e(DESC), URL=URL, LD=js(LD), MENU=MENU, DRAWER=DRAWER, V_SITE=ver("../../actlc-assets/site.css"), V_SEARCH=ver("../../actlc-assets/search.js"), V_INDEX=ver("../../actlc-assets/search-index.json"), V_CSS=ver("style.css"), V_JS=ver("app.js")).items():
         assert "{{%s}}" % k in t, k; t = t.replace("{{%s}}" % k, v)
     assert "{{" not in t, re.findall(r"\{\{\w+", t)
     out = os.path.join(ROOT, "conference", "index.html")

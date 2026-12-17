@@ -1,16 +1,19 @@
 """Phone versions of the legacy home sections, parsed from index.html itself, so editing the page once updates both.
 
 Each block goes inside its legacy Elementor container, as the first child, between <!--acx-mh:NAME--> markers; a rebuild
-strips the old blocks first and parses the legacy markup again. actlc-assets/mobile-home.css shows the blocks and hides
-the legacy widgets at <= 760px only (the containers stay, so #founding-members and CSS `order` keep working).
+strips the old blocks first and parses the legacy markup again. actlc-assets/mobile-home.css (phones) and look.css (wider) show the blocks and hide
+the legacy widgets; above 760px the hero keeps the original slider (the containers stay, so #founding-members and CSS `order` keep working).
 Every parser raises when it finds nothing, so a changed page fails the build instead of shipping an empty section.
 
 Blocks: hero (tagline + two actions on a plain teal gradient), objectives (disclosure rows), mission & vision (segmented
 control) and values (disclosure rows), founding members (roles as a grouped list, logos as a grid), board (list rows of
 people, like the conference committee), FAQ (disclosure rows), and one small script for the segmented control."""
 import html
+import os
 import re
 from html.parser import HTMLParser
+
+VALUE_PHOTOS = ("graduates", "students", "mentor", "lab", "launch")   # actlc-assets/photos, in the order of the values
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 MARK = re.compile(r"<!--acx-mh:([a-z]+)-->[\s\S]*?<!--/acx-mh:\1-->")
@@ -199,12 +202,13 @@ def mission_values(h):
     for box in car.all(cls="elementor-icon-box-content"):
         t, d = box.first(cls="elementor-icon-box-title"), box.first(cls="elementor-icon-box-description")
         if t is None or d is None: continue
-        vals.append((squash(t.text()), f"<p>{esc(squash(d.text()))}</p>"))
+        d = squash(d.text()); vals.append((squash(t.text()), f"<p>{esc(d if d[-1:] in '.!?' else d + '.')}</p>"))
     need(vals, "values (icon boxes in the Values carousel)")
     inner = (title("h2", head, "acx-mh-mv-t") +
              f'<div class="acx-mh-seg"><div class="acx-mh-seg-l" role="tablist" aria-label="{esc(head)}" hidden>{seg}</div>'
              f'<div class="acx-mh-sheet">{pans}</div></div>' +
-             title("h2", vhead, "acx-mh-val-t") + disclosure("acx-mh-vals", vals))
+             title("h2", vhead, "acx-mh-val-t") + disclosure("acx-mh-vals", vals) +
+             '<ul class="acx-mh-vals-d">' + "".join(f'<li><div class="acx-vp"><span class="acx-ph is-{k}"><img src="actlc-assets/photos/{k}-1400.webp" alt="" loading="lazy" decoding="async"></span><h3>{esc(t)}</h3></div>{d}</li>' for (t, d), k in zip(vals, VALUE_PHOTOS)) + "</ul>")   # laptops have room to spell them out
     return block("mission", inner, "acx-mh-mv-t")
 
 
@@ -236,6 +240,13 @@ def founding(h):
     return block("founding", inner, "acx-mh-fm-t")
 
 
+def portrait(name, img):
+    """The conference page's crop of the same person (same name), else the photo already on the home page."""
+    slug = re.sub(r"[^a-z]+", "-", re.sub(r"^(Dr|Prof)\.\s*", "", name).lower()).strip("-")
+    p = f"conference/assets/img/{slug}-card.webp"
+    return p if os.path.isfile(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), p)) else pick_src(img, 280)
+
+
 def board(h):
     root = element(h, "a24525e")
     head = squash(need(root.all("h2"), "Board heading")[0].text())
@@ -248,7 +259,7 @@ def board(h):
         role = squash(b.text()) if b is not None else ""
         lines = [squash(l).rstrip(",") for l in (desc.text() if desc is not None else "").split("\n")]
         lines = [l for l in lines if l and l != role]
-        ph = (f'<img class="acx-mh-ph" src="{esc(pick_src(img, 112))}" width="72" height="90" alt="" loading="lazy" decoding="async"/>'
+        ph = (f'<img class="acx-mh-ph" src="{esc(portrait(squash(name.text()), img))}" width="72" height="90" alt="" loading="lazy" decoding="async"/>'
               if img is not None else '<span class="acx-mh-ph" aria-hidden="true"></span>')
         people.append(f'<li class="acx-mh-person">{ph}<div class="acx-mh-who"><h3 class="acx-mh-name">{esc(squash(name.text()))}</h3>'
                       + (f'<p class="acx-mh-role-t">{esc(role)}</p>' if role else "")
