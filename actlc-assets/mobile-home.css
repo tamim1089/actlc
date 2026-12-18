@@ -129,8 +129,6 @@
   /* Each logo file is already a white card (595x331) with a baked-in shadow; the tile crops to the card itself
      (white from x 17-577, y 10-319, measured; cut 2px inside that) so the shadow and the dark frames of two files do not show. */
   .acx .acx-mh-logo { aspect-ratio: 556 / 305; overflow: hidden; border-radius: 6px; background: var(--surface); }
-  .acx .acx-mh-logo > *, .acx .acx-mh-logo img { display: block; width: 107.01%; max-width: none; height: auto; margin: -2.16% 0 0 -3.42%; }
-  .acx .acx-mh-logo picture img { margin: 0; width: 100%; }
 
   @media (prefers-reduced-motion: no-preference) {
     .acx .acx-mh-qchev { transition: transform .2s ease; }

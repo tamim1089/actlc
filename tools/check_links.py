@@ -20,7 +20,7 @@ for page in sys.argv[1:]:
     ev = re.findall(r'<a[^>]*href="([^"]*)"[^>]*>(?:(?!</a>)[\s\S]){0,400}?Events\s*</', h_noscript)
     ev_ok = all(os.path.normpath(os.path.join(base, x)) == os.path.join(ROOT, "events", "index.html") for x in ev)
     # Documented static-site limits (need the live WordPress server) and metadata tags browsers never fetch.
-    KNOWN = ("wp-login.php", "members-2/", "xmlrpc.", "gmpg.org/xfn", )
+    KNOWN = ("wp-login.php", "xmlrpc.", "gmpg.org/xfn", )
     known = sorted({r for r, _ in missing if any(k in r for k in KNOWN) or re.search(r"/index\.[0-9a-f]{8}\.html$|^(\.\./)*index\.[0-9a-f]{8}\.html$", r)})
     missing = [(r, w) for r, w in missing if r not in known]
     if known: print(f"   known static-site limits/metadata: {', '.join(known)}")

@@ -305,14 +305,11 @@ FACES = {"Dr. Mohammad Fteiha": "mohammad-fteiha", "Dr. Nina Abdulrazzak": "nina
 ORGS = {"American University of Bahrain": "ajub", "CLICKS": "clicks", "American University of Sharjah": "aus", "Prince Sultan University": "psu", "Abu Dhabi University": "adu",
         "American University in Cairo": "auc", "United Arab Emirates University": "uaeu", "Ajman University": "au", "Al Akhawayn University": "aau"}
 
-PHOTOS = ("students", "mentor", "lab", "graduates")   # actlc-assets/photos; a webinar can name its own with "photo" in events.json
-
 def row(e, base, full=False):
-    """One webinar. full=True (events page) adds what the laptop layout shows: the photo behind the date, the speaker's portrait, the university's logo."""
-    art = face = logo = year = ""
+    """One webinar. full=True (events page) adds what the laptop layout shows: the year, the speaker's portrait, the university's logo."""
+    face = logo = year = ""
     if full:
-        if not e.past:
-            k = getattr(e, "photo", None) or PHOTOS[int(e.id) % len(PHOTOS)]; art = f'<span class="acx-ph is-{k}"><img src="{base}actlc-assets/photos/{k}-1400.webp" alt="" loading="lazy" decoding="async"></span>'; year = f'<span class="acx-y"> {e.s.year}</span>'
+        if not e.past: year = f'<span class="acx-y"> {e.s.year}</span>'
         if e.speaker in FACES: face = f'<img class="acx-face" src="{base}conference/assets/img/{FACES[e.speaker]}-head.webp" alt="" width="112" height="112" loading="lazy">'
         if e.org in ORGS: logo = f'<img class="acx-ul" src="{base}actlc-assets/logos/{ORGS[e.org]}.png" alt="" loading="lazy">'
     has_page = bool(e.detail)
@@ -320,7 +317,7 @@ def row(e, base, full=False):
     title_href = "" if (e.past and not has_page) else f' href="{esc(link)}"'
     btn = "View details" if has_page else "Register"
     return f"""<li class="acx-ev{' is-past' if e.past else ''}{' has-page' if has_page else ''}" id="ev-{e.id}" data-start="{Ev.iso(e.s)}" data-end="{Ev.iso(e.e)}">
-<time class="acx-date" datetime="{e.s:%Y-%m-%d}">{art}<span class="acx-d">{e.s.day}</span><span class="acx-m">{e.s:%B}{year}</span><span class="acx-ms">{e.s:%b}</span><span class="acx-w">{e.s.year if e.past else format(e.s, "%A")}</span></time>
+<time class="acx-date" datetime="{e.s:%Y-%m-%d}"><span class="acx-d">{e.s.day}</span><span class="acx-m">{e.s:%B}{year}</span><span class="acx-ms">{e.s:%b}</span><span class="acx-w">{e.s.year if e.past else format(e.s, "%A")}</span></time>
 <div class="acx-body">
 <h3 class="acx-title"><a{title_href}>{esc(e.title)}</a></h3>
 <ul class="acx-meta">
@@ -342,7 +339,8 @@ def list_html():
                    f'<ol class="acx-list">\n' + "\n".join(row(e, "../", True) for e in evs) + "\n</ol></section>")
     return f"""<div class="acx acx-list-root" id="acx-events">
 <p class="acx-list-note">All webinars are online.</p>
-<section class="acx-panel" id="acx-panel-up" data-panel="upcoming" aria-label="Upcoming webinars">
+<section class="acx-panel" id="acx-panel-up" data-panel="upcoming" aria-labelledby="acx-up-h">
+<h2 class="acx-h2 acx-up-h" id="acx-up-h">Upcoming webinars</h2>
 {chr(10).join(out)}
 <p class="acx-empty"{' hidden' if up else ''}>No upcoming webinars right now.</p>
 </section>

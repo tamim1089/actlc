@@ -22,7 +22,7 @@ SHOWN = [(r"\bbb-(?:mobile-)?logo\b", 200, 150),          # header logo (one cop
          (r"\bacx-c-photo\b", 333, 260),                   # conference speakers and team
          (r"uploads/2025/04/[A-Za-z]+\.webp|logos/cards/", 360, 173),   # home: member cards (desktop carousel, phone list)
          (r"\belementor-animation-grow\b", 150, 150),      # home: board photos (desktop)
-         (r"\bacx-mh-ph\b", 96, 96),                       # home: board photos (phone)
+         (r"\bacx-mh-ph\b", 310, 96),                      # home: board photos
          (r"\bacx-mh-role-ic\b", 40, 40),                  # home: what-we-do icons (phone)
          (r"uploads/2025/04/icon-", 114, 108),             # home: what-we-do icons (desktop)
          (r"actlc-wordmark", 98, 98),                      # phone top bar logo (trimmed, 34px tall)
@@ -38,7 +38,7 @@ SHOWN = [(r"\bbb-(?:mobile-)?logo\b", 200, 150),          # header logo (one cop
 # when its slide moves in, so the slide shows empty for a moment (seen on the home member-cards carousel).
 EAGER = r'\bclass="[^"]*\bswiper-slide-image\b'
 # Places whose CSS was written for a <picture> box (e.g. .acx-mh-logo > * crops the card); there the picture keeps its box.
-PICTURE_BOX = [r'<li class="acx-mh-logo">']
+PICTURE_BOX = []
 # Pictures cropped into a fixed box (object-fit: cover), with the box's height/width at 1440 and at 390, measured.
 # A wide photo fills the box by its height, so it needs more pixels across than the box is wide.
 BOXED = [(r'\bclass="[^"]*\bacx-c-photo\b', 383 / 333, 260 / 260),   # 333x383 desktop, 260x260 phone

@@ -13,6 +13,8 @@ import os
 import re
 from html.parser import HTMLParser
 
+from PIL import Image
+
 VALUE_PHOTOS = ("graduates", "students", "mentor", "lab", "launch")   # actlc-assets/photos, in the order of the values
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
@@ -212,6 +214,15 @@ def mission_values(h):
     return block("mission", inner, "acx-mh-mv-t")
 
 
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+COUNTRY = dict(ma="Morocco", ae="United Arab Emirates", sa="Saudi Arabia", eg="Egypt", lb="Lebanon", bh="Bahrain")
+# the member cards on the old site (their alt text): logo file, full name, country, the role printed on the card
+MEMBERS = {"AAU": ("aau", "Al Akhawayn University", "ma", ""), "UAEU": ("uaeu", "United Arab Emirates University", "ae", ""), "PSU": ("psu", "Prince Sultan University", "sa", ""),
+           "Clicks": ("clicks", "CLICKS, Center for Learning Innovations and Customized Knowledge Solutions", "ae", "Consortium initiator"), "AUS": ("aus", "American University of Sharjah", "ae", ""),
+           "AUC": ("auc", "The American University in Cairo", "eg", ""), "AUB": ("aub", "American University of Beirut", "lb", ""), "AU": ("au", "Ajman University", "ae", ""),
+           "AJUB": ("ajub", "American University of Bahrain", "bh", ""), "ADU": ("adu", "Abu Dhabi University", "ae", "Host institution")}
+
+
 def founding(h):
     root = element(h, "b863369")
     head = squash(need(root.all("h2"), "Founding Members heading")[0].text())
@@ -230,8 +241,11 @@ def founding(h):
         src = strip_v(img.attrs.get("src") or img.attrs.get("data-src"))
         if not src or src in seen: continue                    # Swiper's loop clones repeat slides
         seen.add(src)
-        logos.append(f'<li class="acx-mh-logo"><img src="{esc(src)}" width="595" height="331" alt="{esc(img.attrs.get("alt", ""))}" '
-                     f'loading="lazy" decoding="async"/></li>')
+        key, name, cc, role = MEMBERS[squash(img.attrs.get("alt", ""))]
+        with Image.open(os.path.join(ROOT_DIR, f"actlc-assets/logos/{key}.png")) as im: w, ht = im.size
+        k = min(1.15, max(.5, (1.5 / (w / ht)) ** .5))         # wide logos lower, tall ones higher, so all look the same size
+        logos.append(f'<li class="acx-mh-logo"><img class="acx-lg" src="actlc-assets/logos/{key}.png" width="{w}" height="{ht}" style="--k:{k:.2f}" alt="{esc(name)}" loading="lazy" decoding="async"/>'
+                     f'<p><img class="acx-fl" src="actlc-assets/logos/flags/{cc}.webp" width="30" height="20" alt="" loading="lazy"/><span>{COUNTRY[cc]}{f"<b>{role}</b>" if role else ""}</span></p></li>')
     need(logos, "member logos")
     inner = (title("h2", head, "acx-mh-fm-t") + f'<div class="acx-mh-lead">{intro_html}</div>' +
              f'<ul class="acx-m-group acx-mh-roles">{"".join(rows)}</ul>' +
@@ -244,7 +258,7 @@ def portrait(name, img):
     """The conference page's crop of the same person (same name), else the photo already on the home page."""
     slug = re.sub(r"[^a-z]+", "-", re.sub(r"^(Dr|Prof)\.\s*", "", name).lower()).strip("-")
     p = f"conference/assets/img/{slug}-card.webp"
-    return p if os.path.isfile(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), p)) else pick_src(img, 280)
+    return p if os.path.isfile(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), p)) else pick_src(img, 600)
 
 
 def board(h):

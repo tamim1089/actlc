@@ -684,8 +684,8 @@ body[class*="events-main"] .mec-single-event-bar {border-left-color:#45c4cb!impo
 <script id="acx-mobile-js" src="../actlc-assets/mobile.js?v=9962757645" defer></script>
 <link rel="stylesheet" id="acx-css" href="../actlc-assets/events.css?v=710c3de910"/>
 <script id="acx-js" src="../actlc-assets/events.js?v=abd5f3719a" defer></script>
-<link rel="stylesheet" id="acx-look" href="../actlc-assets/look.css?v=3590a5d916"/>
-<meta name="actlc-build" content="58ce0d959b19" data-src="../actlc-assets/version.json"/>
+<link rel="stylesheet" id="acx-look" href="../actlc-assets/look.css?v=5fce47005c"/>
+<meta name="actlc-build" content="fde93b42b171" data-src="../actlc-assets/version.json"/>
 <script id="acx-fresh">(function(){var m=document.querySelector('meta[name="actlc-build"]');if(!m||!window.fetch)return;var busy=0;function check(){if(busy)return;busy=1;fetch(m.getAttribute("data-src"),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){busy=0;if(!j||j.v===m.content)return;var k="actlc-reload-"+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}).catch(function(){busy=0})}check();addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")check()})})();</script>
 </head>
 <body class="bp-nouveau wp-singular page-template-default page page-id-5110 wp-theme-buddyboss-theme mec-theme-buddyboss-theme buddyboss-theme bb-template-v1 buddypanel-logo header-style-1 menu-style-standard sticky-header bp-search elementor-default elementor-kit-4747 elementor-page elementor-page-5110 no-js acx-page-list">
@@ -725,7 +725,6 @@ body[class*="events-main"] .mec-single-event-bar {border-left-color:#45c4cb!impo
 </li>
 <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-5079 icon-added" id="menu-item-5079"><a><i aria-hidden="true" class="_mi _before bb-icon-l buddyboss bb-icon-user"></i><span>Members</span></a>
 <div class="wrapper ab-submenu"><ul class="bb-sub-menu">
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-900 icon-added" id="menu-item-900"><a href="../members-2/index.html"><i aria-hidden="true" class="_mi _before bb-icon-l buddyboss bb-icon-user-avatar"></i><span>All</span></a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5076 icon-added" id="menu-item-5076"><a href="../experts/index.html"><i aria-hidden="true" class="_mi _before bb-icon-l buddyboss bb-icon-user-badge"></i><span>Experts</span></a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5755 icon-added" id="menu-item-5755"><a href="../founding-members/index.html"><i aria-hidden="true" class="_mi _before bb-icon-l buddyboss bb-icon-users"></i><span>Founding Members</span></a></li>
 </ul></div>
@@ -759,7 +758,6 @@ body[class*="events-main"] .mec-single-event-bar {border-left-color:#45c4cb!impo
 <a aria-label="Search" class="header-search-link" data-balloon="Search" data-balloon-pos="down" href="#"><i class="bb-icon-l bb-icon-search"></i></a>
 <span class="search-separator bb-separator"></span>
 <div class="bb-header-buttons">
-<a class="button small outline signin-button link" href="../wp-login.php">Sign in</a>
 <a class="button small signup" href="../registration/index.html">Sign up</a>
 </div>
 </div><!-- .header-aside-inner -->
@@ -811,7 +809,6 @@ body[class*="events-main"] .mec-single-event-bar {border-left-color:#45c4cb!impo
 </li>
 <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-has-children menu-item-5079"><a><i aria-hidden="true" class="_mi _before bb-icon-l buddyboss bb-icon-user"></i><span>Members</span></a>
 <ul class="sub-menu">
-<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-900"><a href="../members-2/index.html"><i aria-hidden="true" class="_mi _before bb-icon-l buddyboss bb-icon-user-avatar"></i><span>All</span></a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5076"><a href="../experts/index.html"><i aria-hidden="true" class="_mi _before bb-icon-l buddyboss bb-icon-user-badge"></i><span>Experts</span></a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-5755"><a href="../founding-members/index.html"><i aria-hidden="true" class="_mi _before bb-icon-l buddyboss bb-icon-users"></i><span>Founding Members</span></a></li>
 </ul>
@@ -878,11 +875,12 @@ document.addEventListener('DOMContentLoaded', function () {
 <div class="elementor-widget-container">
 <div class="acx acx-list-root" id="acx-events">
 <p class="acx-list-note">All webinars are online.</p>
-<section class="acx-panel" id="acx-panel-up" data-panel="upcoming" aria-label="Upcoming webinars">
+<section class="acx-panel" id="acx-panel-up" data-panel="upcoming" aria-labelledby="acx-up-h">
+<h2 class="acx-h2 acx-up-h" id="acx-up-h">Upcoming webinars</h2>
 <section class="acx-month" aria-labelledby="acx-m-202701"><h2 class="acx-h2" id="acx-m-202701">January 2027</h2>
 <ol class="acx-list">
 <li class="acx-ev has-page" id="ev-7001" data-start="2027-01-14T16:00:00+04:00" data-end="2027-01-14T18:00:00+04:00">
-<time class="acx-date" datetime="2027-01-14"><span class="acx-ph is-students"><picture class="acx-pic" style="display:contents"><source style="display:none" type="image/avif" srcset="../actlc-assets/img/be579dc3-1400.avif 1400w" sizes="1400px"/><source style="display:none" type="image/webp" srcset="../actlc-assets/img/be579dc3-1400.webp 1400w" sizes="1400px"/><img src="../actlc-assets/photos/students-1400.webp?v=be579dc3" alt="" width="1400" height="788" loading="lazy" decoding="async"/></picture></span><span class="acx-d">14</span><span class="acx-m">January<span class="acx-y"> 2027</span></span><span class="acx-ms">Jan</span><span class="acx-w">Thursday</span></time>
+<time class="acx-date" datetime="2027-01-14"><span class="acx-d">14</span><span class="acx-m">January<span class="acx-y"> 2027</span></span><span class="acx-ms">Jan</span><span class="acx-w">Thursday</span></time>
 <div class="acx-body">
 <h3 class="acx-title"><a href="../events-main/teaching-the-learner-not-the-label/index.html">Teaching the Learner, Not the Label: Designing Inclusive Learning for Neurodiverse University Students</a></h3>
 <ul class="acx-meta">
@@ -893,7 +891,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <div class="acx-act"><a class="acx-btn" href="../events-main/teaching-the-learner-not-the-label/index.html">View details</a><a class="acx-btn acx-reg-m" href="../events-main/teaching-the-learner-not-the-label/index.html">Register</a><span class="acx-ended"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ended</span></div><picture class="acx-pic" style="display:contents"><source style="display:none" type="image/avif" srcset="../actlc-assets/img/59f9a343-243.avif 243w" sizes="(max-width: 767px) 290px, 360px"/><source style="display:none" type="image/webp" srcset="../actlc-assets/img/59f9a343-243.webp 243w" sizes="(max-width: 767px) 290px, 360px"/><img class="acx-ul" src="../actlc-assets/logos/adu.png?v=59f9a343" alt="" width="243" height="177" loading="lazy" decoding="async"/></picture>
 </li>
 <li class="acx-ev has-page" id="ev-7010" data-start="2027-01-28T16:00:00+04:00" data-end="2027-01-28T18:00:00+04:00">
-<time class="acx-date" datetime="2027-01-28"><span class="acx-ph is-mentor"><picture class="acx-pic" style="display:contents"><source style="display:none" type="image/avif" srcset="../actlc-assets/img/84b39c65-1200.avif 1200w" sizes="1200px"/><source style="display:none" type="image/webp" srcset="../actlc-assets/img/84b39c65-1200.webp 1200w" sizes="1200px"/><img src="../actlc-assets/photos/mentor-1400.webp?v=84b39c65" alt="" width="1200" height="800" loading="lazy" decoding="async"/></picture></span><span class="acx-d">28</span><span class="acx-m">January<span class="acx-y"> 2027</span></span><span class="acx-ms">Jan</span><span class="acx-w">Thursday</span></time>
+<time class="acx-date" datetime="2027-01-28"><span class="acx-d">28</span><span class="acx-m">January<span class="acx-y"> 2027</span></span><span class="acx-ms">Jan</span><span class="acx-w">Thursday</span></time>
 <div class="acx-body">
 <h3 class="acx-title"><a href="../events-main/from-isolated-to-connected/index.html">From Isolated to Connected: A Practical Model for Building Faculty Learning Communities (FLC)</a></h3>
 <ul class="acx-meta">
