@@ -112,7 +112,7 @@ def build_conference(ROOT):
     for x in c["cfp"]["dates"]:
         day = dt.datetime.strptime(x["date"], "%d %B %Y").date()
         kd.setdefault(day, []).append(x["title"].replace(" (if applicable)", ", if requested").capitalize())
-    dates = "".join(f'<li data-d="{k}"><time datetime="{k}">{k.day} {k:%B %Y}</time><p>{"<br>".join(e(t) for t in v)}</p></li>' for k, v in kd.items())
+    dates = "".join(f'<li data-d="{k}"><time datetime="{k}"><b>{k.day}</b> {k:%B %Y}</time><p>{"<br>".join(e(t) for t in v)}</p></li>' for k, v in kd.items())
     team = "".join(f'<li{"" if slug(m["name"]) in BY else " id=p-" + site_slug(m["name"])}>{img(slug(m["name"]),"card",560,700," loading=lazy")}<b>{e(m["name"])}</b><span>{e(m["badge"].capitalize())}<br>{e(m["org"])}</span></li>' for m in c["committee"]["people"])
     logos = ""
     for l in c["logos"]:

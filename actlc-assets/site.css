@@ -1,6 +1,6 @@
 /* ACTLC site layer: design tokens, buttons, search. Loaded on every page; look.css holds the header, the footer and the laptop layouts.
    Same typefaces, ink and turquoise as the conference page (conference/assets/style.css). Sizes are ratios of one base size (--t). */
-:root { --pad: clamp(20px, 4.4vw, 64px); --ink: #0b2e36; --turq: #3bc1c9; --wash: #f3e3bd; --hair: rgb(11 46 54 / .2);
+:root { --pad: clamp(20px, 4.4vw, 64px); --ink: #0b2e36; --turq: #3bc1c9; --wash: #d9eff1; --hair: rgb(11 46 54 / .2);
   --serif: News, "Newsreader", Georgia, serif; --sans: Sans, "Source Sans 3", system-ui, sans-serif; }
 
 .acx {
@@ -15,9 +15,9 @@
   --fs-foot: calc(var(--t) * 0.765);
   --tap: max(44px, calc(var(--t) * 2.4));             /* Apple minimum hit target: 44pt */
 
-  --brand: #3bc1c9;   --teal: #0b2e36;  --teal-deep: #0b2e36; --teal-tint: #f3e3bd; --teal-tint-2: #ead59f;
+  --brand: #3bc1c9;   --teal: #0b2e36;  --teal-deep: #0b2e36; --teal-tint: #d9eff1; --teal-tint-2: #b5dfe2;
   --ink: #0b2e36;     --body: var(--ink);  --muted: var(--ink);  --hairline: rgb(11 46 54 / .2);
-  --surface: #fff;    --ground: #fbf6ea; --track: #f3e3bd;
+  --surface: #fff;    --ground: #f1f9fa; --track: #d9eff1;
   --red: #b42318;     --red-tint: #fdf3f2; --red-line: #f0c3be;
 
   --font: var(--sans);

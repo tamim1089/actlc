@@ -42,7 +42,7 @@
   let first = true; addEventListener('hashchange', arrive); addEventListener('load', () => { arrive(); first = false; });
 
   // Dates for presenters: only the ones still to come
-  const left = $$('.kd li').filter(li => { li.hidden = new Date(li.dataset.d + 'T23:59:59+04:00') < new Date(); return !li.hidden; }); if (!left.length) $('#call-for-papers').hidden = true;
+  const left = $$('#call-for-papers li').filter(li => { li.hidden = new Date(li.dataset.d + 'T23:59:59+04:00') < new Date(); return !li.hidden; }); if (!left.length) $('#call-for-papers').hidden = true;
 
   $$('#menu a').forEach(a => a.addEventListener('click', () => $('#menu').hidePopover && $('#menu').hidePopover()));
   const bar = $('#bar'), links = $$('.bar nav a, .tabs a'), secs = [...new Set(links.map(a => a.hash))].map(h => $(h));

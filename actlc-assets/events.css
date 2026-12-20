@@ -166,7 +166,7 @@
    status pill, one white card for the time, other countries as a grouped list, Register in a bar. */
 @media (max-width: 760px) {
   /* Page frame: grey ground and a 16px gutter (the theme leaves 20px) */
-  body.acx-page-list, body.acx-page-detail { background: #fbf6ea; }            /* = --ground */
+  body.acx-page-list, body.acx-page-detail { background: #f1f9fa; }            /* = --ground */
   .acx-page-list .content-area, .acx-page-detail .content-area { padding-top: 10px !important; }
   .acx-page-list .e-con-inner:has(.acx-list-root) { gap: 0 !important; }        /* an empty widget above the list added 20px */
   .acx-page-list .site-main, .acx-page-detail .site-main { margin-left: -4px; margin-right: -4px; }

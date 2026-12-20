@@ -2,7 +2,7 @@
    The form is the live BuddyPress sign-up; nothing here changes its fields, names or action, only how it looks.
    The page sits outside .acx, so the site tokens (site.css) are written out here with their token names. */
 @media (max-width: 760px) {
-  body.acx-page-reg, .acx-page-reg #page { background: #fbf6ea !important; }              /* --ground */
+  body.acx-page-reg, .acx-page-reg #page { background: #f1f9fa !important; }              /* --ground */
 
   /* The cropped illustration and the second logo repeat what the top bar already shows */
   .acx-page-reg .login-split, .acx-page-reg .register-section-logo { display: none !important; }

@@ -5,7 +5,7 @@
 @font-face { font-family: Sans; src: url(../conference/assets/fonts/sourcesans-latin.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: Sans; src: url(../conference/assets/fonts/sourcesans-latin-ext.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
 
-body { background: #fff !important; } @media (max-width: 760px) { body { background: #fbf6ea !important; } }
+body { background: #fff !important; } @media (max-width: 760px) { body { background: #f1f9fa !important; } }
 .acx a { color: inherit; text-underline-offset: .22em; }
 .acx a:focus-visible, .acx button:focus-visible, .acx summary:focus-visible, .site-header a:focus-visible { outline: 3px solid var(--turq) !important; outline-offset: 3px; }
 

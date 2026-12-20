@@ -51,7 +51,7 @@
    full-width lines: authors (ten names would make a tall thin column beside the page), the citation, the DOI
    as its own tappable line, the summary, and the two actions side by side. */
 @media (max-width: 760px) {
-  body.acx-page-res { background: #fbf6ea; }                                   /* --ground: white groups read on it */
+  body.acx-page-res { background: #f1f9fa; }                                   /* --ground: white groups read on it */
   .acx-page-res #content.site-content { padding-left: 0 !important; padding-right: 0 !important; }
   .acx-page-res #primary { padding: 20px 16px 32px !important; }
   .acx-page-res .entry-header { margin: 0 0 8px !important; }
