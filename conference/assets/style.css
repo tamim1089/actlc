@@ -1,7 +1,9 @@
 /* ACTLC 2027, second local concept: formal, like a printed programme. Newsreader for headings,
    Source Sans 3 for reading. Deep petrol ground, one ink, turquoise for the Register action only. Warmth comes from the photographs. */
-@font-face { font-family: News; src: url(fonts/newsreader-latin.woff2) format("woff2"); font-weight: 300 600; font-display: swap; }
-@font-face { font-family: News; src: url(fonts/newsreader-latin-ext.woff2) format("woff2"); font-weight: 300 600; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: News; src: url(fonts/newsreader-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: News; src: url(fonts/newsreader-500-600.woff2) format("woff2"); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: News; src: url(fonts/newsreader-latin-ext.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: News; src: url(fonts/newsreader-latin-ext.woff2) format("woff2"); font-weight: 500 600; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
 @font-face { font-family: Sans; src: url(fonts/sourcesans-latin.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: Sans; src: url(fonts/sourcesans-latin-ext.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
 @font-face { font-family: Glyph; src: url(fonts/icons.woff2) format("woff2"); font-display: block; }   /* 17 of the site menu's own icons */

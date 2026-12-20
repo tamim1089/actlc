@@ -1,7 +1,9 @@
 /* The conference page's look on the rest of the site: same bar, same footer, same column, same headings.
    Loaded last on every page. The home slider (Elementor 11da066) is deliberately untouched. Phones keep mobile*.css. */
-@font-face { font-family: News; src: url(../conference/assets/fonts/newsreader-latin.woff2) format("woff2"); font-weight: 300 600; font-display: swap; }
-@font-face { font-family: News; src: url(../conference/assets/fonts/newsreader-latin-ext.woff2) format("woff2"); font-weight: 300 600; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: News; src: url(../conference/assets/fonts/newsreader-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: News; src: url(../conference/assets/fonts/newsreader-500-600.woff2) format("woff2"); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: News; src: url(../conference/assets/fonts/newsreader-latin-ext.woff2) format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: News; src: url(../conference/assets/fonts/newsreader-latin-ext.woff2) format("woff2"); font-weight: 500 600; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
 @font-face { font-family: Sans; src: url(../conference/assets/fonts/sourcesans-latin.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: Sans; src: url(../conference/assets/fonts/sourcesans-latin-ext.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
 

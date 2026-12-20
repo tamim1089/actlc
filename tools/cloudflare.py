@@ -7,7 +7,7 @@
 Only the folders in KEEP are copied, so working folders (speaker files, tools, spreadsheets) never go online.
 In the copy, links drop "index.html" (Cloudflare would answer each one with a redirect first). The repo keeps the full
 names, because the pages are also opened straight from disk."""
-import os, re, shutil, subprocess, sys
+import json, os, re, shutil, subprocess, sys
 
 from slim import slim
 
@@ -34,6 +34,23 @@ LINK = re.compile(r'((?:href|action)=")((?!https?:|//|mailto:|tel:|#)[^"?#]*?)in
 OWN = re.compile(r'(?:href|src)="((?:\.\./)*(?:conference/|actlc-)?assets/[^"?]+\.(?:css|js))"')
 
 
+AHEAD = ('<link rel="preload" as="font" type="font/woff2" crossorigin href="/conference/assets/fonts/sourcesans-latin.woff2">'
+         '<link rel="preload" as="font" type="font/woff2" crossorigin media="(min-width:761px)" href="/conference/assets/fonts/newsreader-400.woff2">')
+# The next page is fetched and drawn in the background as soon as someone points at (or touches) its link, so it opens at once.
+# The home page is only fetched, because its slider plays an entrance that should start when people see it.
+FILES = ["/*.pdf", "/*.ics", "/*/files/*", "/wp-content/*", "/wp-admin/*", "/*.php*"]
+NEXT = '<script type="speculationrules">' + json.dumps({
+    "prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": ["/", "/index.html", *FILES]}}]}, "eagerness": "moderate"}],
+    "prefetch": [{"where": {"href_matches": ["/", "/index.html"]}, "eagerness": "moderate"}]}, separators=(",", ":")) + "</script>"
+
+
+def ahead(s):
+    """Fonts asked for early, and the next page made ready before the click."""
+    s = re.sub(r'<script type="speculationrules">.*?</script>\s*', "", s, flags=re.S)
+    if "sourcesans-latin" in s or "/actlc-assets/b/" in s or "assets/style.css" in s: s = re.sub(r"(<meta charset=[^>]*>)", lambda m: m[1] + AHEAD, s, count=1, flags=re.I)
+    return s.replace("</head>", NEXT + "</head>", 1)
+
+
 def main(out):
     out = os.path.abspath(out)
     if os.path.exists(out): shutil.rmtree(out)
@@ -52,6 +69,7 @@ def main(out):
             s = re.sub(r'https?:((?:\\?/){2})www\.ac-tlc\.org', r"https:\1ac-tlc.org", s)                  # www answers with a redirect
             for u in OWN.findall(s): print("no ?v= on", u, "in", f)
             if len(re.findall(r"<script[^>]+src=", s)) > 15: s, css = slim(s, f, ROOT, out); print(f"  {f}: {len(s) // 1024} KB page, {css // 1024} KB styles")
+            if f.endswith(".html"): s = ahead(s)
             open(dst, "w", encoding="utf-8").write(s)
         else: shutil.copyfile(src, dst)
         n += 1; size += os.path.getsize(dst)
