@@ -229,6 +229,10 @@
        {
         "name": "Dr. Evgeniya Efremova",
         "role": "Director, Hilary Ballon Center for Teaching and Learning, New York University Abu Dhabi, UAE"
+       },
+       {
+        "name": "Dr. Asma Al-Ghassani",
+        "role": "Director, Center for Excellence in Teaching and Learning, Sultan Qaboos University, Oman"
        }
       ],
       "note": "",
@@ -788,6 +792,15 @@
     "country": "UAE",
     "photo": "../wp-content/uploads/2026/05/efremova.jpg",
     "linkedin": "https://www.linkedin.com/in/evgeniya-efremova-716a667/",
+    "featured": false
+   },
+   {
+    "name": "Dr. Asma Al-Ghassani",
+    "role": "Associate Professor of Mathematics & Director, Center for Excellence in Teaching and Learning",
+    "org": "Sultan Qaboos University",
+    "country": "Oman",
+    "photo": "../wp-content/uploads/2026/12/al-ghassani.jpg",
+    "linkedin": "",
     "featured": false
    }
   ]

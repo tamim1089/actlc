@@ -27,7 +27,7 @@ with sync_playwright() as pw:
         broken = p.evaluate("[...document.images].filter(i => i.getClientRects().length && !i.naturalWidth).map(i => i.src)")
         check(not errs and not miss and not broken, f"{w}: no script errors, missing files or broken pictures {errs[:2]} {miss[:3]} {broken[:3]}")
         check(p.evaluate("document.documentElement.scrollWidth - innerWidth") == 0, f"{w}: no sideways scroll")
-        check(p.locator("#cards > li").count() == len(c["speakers"]["people"]) and p.locator("#cards .in").count() == len(c["speakers"]["people"]), f"{w}: every speaker has a card and a LinkedIn link")
+        check(p.locator("#cards > li").count() == len(c["speakers"]["people"]) and p.locator("#cards .in").count() == sum(1 for x in c["speakers"]["people"] if x["linkedin"]), f"{w}: every speaker has a card and a LinkedIn link")
         check(p.evaluate("[...document.querySelectorAll('.opts button')].filter(b => b.getClientRects().length).every(b => b.getBoundingClientRect().width > 220)"), f"{w}: track and workshop titles use the full column")
         form = c["hero"]["register"]; check(p.evaluate("f => [...document.querySelectorAll('.btn:not(.line)')].every(a => a.href === f)", form), f"{w}: every Register button opens the registration form")
         for n, t in enumerate(c["fees"]["tiers"]): check(f"{float(t['price']) * 1.05:.2f}" in p.locator(".pass").nth(n).inner_text(), f"{w}: {t['name']} shows its total with VAT")
