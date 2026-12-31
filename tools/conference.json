@@ -802,6 +802,24 @@
     "photo": "../wp-content/uploads/2026/12/al-ghassani.jpg",
     "linkedin": "https://www.linkedin.com/in/asma-al-ghassani-57121441/",
     "featured": false
+   },
+   {
+    "name": "Dr. Sana'a Al Reiahy",
+    "role": "Program Coordinator, MEd Educational Leadership & Assistant Professor of Education",
+    "org": "Abu Dhabi University",
+    "country": "UAE",
+    "photo": "../wp-content/uploads/2026/12/al-reiahy.png",
+    "linkedin": "",
+    "featured": false
+   },
+   {
+    "name": "Dr. Yara Azouqa",
+    "role": "Assistant Professor of Education",
+    "org": "Abu Dhabi University",
+    "country": "UAE",
+    "photo": "../wp-content/uploads/2026/12/azouqa.png",
+    "linkedin": "",
+    "featured": false
    }
   ]
  },
